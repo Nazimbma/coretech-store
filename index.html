@@ -848,7 +848,7 @@
         <button onclick="filterByCategory('cameras'); window.scrollTo({top: 520, behavior:'smooth'})" class="hover:text-blue-500 transition">الكاميرات</button>
       </div>
       <div class="text-xs opacity-65 text-center md:text-left">
-        © 2026 core Tech • جميع الحقوق محفوظة
+        <a href="/admin.html" class="underline hover:text-blue-400">إدارة المنتجات</a> · © 2026 core Tech • جميع الحقوق محفوظة
       </div>
     </div>
   </footer>
@@ -980,6 +980,10 @@
           >
             أضف إلى السلة
           </button>
+          <button id="modalQuickOrderBtn" type="button"
+            class="w-full py-3 rounded-2xl font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 transition">
+            طلب سريع
+          </button>
         </div>
       </div>
     </div>
@@ -1014,6 +1018,16 @@
 
       <!-- Checkout Form -->
       <form id="checkoutForm" class="space-y-4">
+        <div id="quickOrderSummary" class="hidden liquid-glass rounded-2xl p-3 border border-white/20">
+          <div class="flex items-center justify-between gap-3">
+            <div><span class="block text-xs opacity-75">الطلب السريع</span><strong id="quickOrderName"></strong></div>
+            <div class="flex items-center gap-2">
+              <button id="quickQtyMinus" type="button" aria-label="تقليل الكمية" class="w-8 h-8 rounded-lg liquid-glass">−</button>
+              <span id="quickQty" class="font-bold" aria-live="polite">1</span>
+              <button id="quickQtyPlus" type="button" aria-label="زيادة الكمية" class="w-8 h-8 rounded-lg liquid-glass">+</button>
+            </div>
+          </div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- First Name -->
           <div>
@@ -1334,7 +1348,7 @@
     ];
 
     // 2. Sample Product Catalog across all 8 sections
-    const products = [
+    let products = [
       // الشواحن
       { id: 1, category: 'chargers', name: 'شاحن GaN السريع 65W', spec: 'منفذين Type-C + منفذ USB-A', description: 'شاحن جداري مدمج بتقنية GaN المتطورة لشحن اللابتوبات والهواتف بسرعة وأمان عالٍ دون ارتفاع ملحوظ في الحرارة.', highlights: ['توزيع ذكي للطاقة بين المنافذ', 'حماية من الجهد الزائد والتيار العالي', 'مثالي للسفر والعمل اليومي'], price: 3800, rating: 4.9, badge: 'الأكثر طلباً', icon: '⚡', color: 'from-amber-400/25 to-orange-500/20' },
       { id: 2, category: 'chargers', name: 'شاحن Apple الأصلي 20W', spec: 'شحن سريع آمن للآيفون', description: 'يوفر شحناً سريعاً وفعالاً لهواتف iPhone والأجهزة المتوافقة مع منفذ USB-C مع الحفاظ على صحة البطارية.', highlights: ['يشحن حتى 50% في وقت قياسي', 'حجم صغير وخفيف', 'توافق واسع مع الأجهزة الحديثة'], price: 2900, rating: 4.8, badge: 'أصلي', icon: '🔌', color: 'from-blue-400/25 to-cyan-500/20' },
@@ -1365,6 +1379,8 @@
     let activeCategory = 'all';
     let searchQuery = '';
     let cart = [];
+    let quickOrderItem = null;
+    let checkoutSubmitting = false;
     let toastTimer = null;
 
     // DOM References
@@ -1629,15 +1645,14 @@
             <p class="text-xs opacity-75 mt-1 line-clamp-2">${p.spec}</p>
           </div>
 
-          <div class="flex items-center justify-between mt-5 pt-3.5 border-t border-white/15">
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-5 pt-3.5 border-t border-white/15">
             <span class="text-lg font-black text-blue-600 dark:text-blue-400">${formatPrice(p.price)}</span>
-            <button
-              type="button"
-              onclick="event.stopPropagation(); addToCartById(${p.id});"
-              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md active:scale-95 transition"
-            >
-              + أضف للسلة
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="event.stopPropagation(); addToCartById(${p.id});"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md active:scale-95 transition">+ أضف للسلة</button>
+              <button type="button" onclick="event.stopPropagation(); openQuickOrder(${p.id});"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-95 transition">طلب سريع</button>
+            </div>
           </div>
         </article>
       `).join('');
@@ -1853,6 +1868,13 @@
       addToCartById(currentModalProduct.id, currentModalQty);
       closeProductModal();
     });
+    document.getElementById('modalQuickOrderBtn').addEventListener('click', () => {
+      if (!currentModalProduct) return;
+      const id = currentModalProduct.id;
+      const qty = currentModalQty;
+      closeProductModal();
+      openQuickOrder(id, qty);
+    });
 
     closeProductBtn.addEventListener('click', closeProductModal);
     productOverlay.addEventListener('click', (e) => {
@@ -1883,7 +1905,15 @@
       const selected = wilayas.find(w => w.code === wilayaSelect.value) || wilayas[0];
       const deliveryType = getSelectedDeliveryType();
       const shipping = deliveryType === 'office' ? selected.office : selected.home;
-      const subtotal = getCartSubtotal();
+      const subtotal = getCheckoutItems().reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('quickOrderSummary').classList.toggle('hidden', !quickOrderItem);
+      if (quickOrderItem) {
+        document.getElementById('quickOrderName').textContent = quickOrderItem.name;
+        document.getElementById('quickQty').textContent = quickOrderItem.qty;
+        document.getElementById('quickQtyMinus').disabled = checkoutSubmitting || quickOrderItem.qty <= 1;
+        document.getElementById('quickQtyPlus').disabled = checkoutSubmitting || quickOrderItem.qty >= 99;
+      }
 
       summarySubtotal.textContent = formatPrice(subtotal);
       summaryDeliveryType.textContent = deliveryType === 'office' ? 'للمكتب' : 'للمنزل';
@@ -1891,22 +1921,41 @@
       summaryGrandTotal.textContent = formatPrice(subtotal + shipping);
     }
 
-    function openCheckout() {
-      if (cart.length === 0) {
-        showToast('السلة فارغة، أضف منتجاً أولاً');
-        return;
-      }
-      closeCart();
+    function getCheckoutItems() {
+      return quickOrderItem ? [quickOrderItem] : cart;
+    }
+
+    function openQuickOrder(id, qty = 1) {
+      const product = products.find(p => p.id === Number(id));
+      if (!product || checkoutSubmitting) return;
+      quickOrderItem = { id: product.id, name: product.name, price: product.price,
+        qty: Math.max(1, Math.min(99, Number(qty) || 1)) };
+      showCheckout();
+    }
+
+    function showCheckout() {
       updateCheckoutSummary();
-      syncBodyScrollLock();
       checkoutOverlay.classList.remove('hidden');
+      syncBodyScrollLock();
       requestAnimationFrame(() => {
         checkoutOverlay.classList.remove('opacity-0');
         checkoutModal.classList.remove('scale-95');
       });
     }
 
+    function openCheckout() {
+      if (cart.length === 0) {
+        showToast('السلة فارغة، أضف منتجاً أولاً');
+        return;
+      }
+      quickOrderItem = null;
+      closeCart();
+      showCheckout();
+    }
+
     function closeCheckout() {
+      if (checkoutSubmitting) return;
+      quickOrderItem = null;
       checkoutOverlay.classList.add('opacity-0');
       checkoutModal.classList.add('scale-95');
       setTimeout(() => {
@@ -1934,6 +1983,18 @@
     });
 
     document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+    document.getElementById('quickQtyMinus').addEventListener('click', () => {
+      if (quickOrderItem && !checkoutSubmitting) {
+        quickOrderItem.qty = Math.max(1, quickOrderItem.qty - 1);
+        updateCheckoutSummary();
+      }
+    });
+    document.getElementById('quickQtyPlus').addEventListener('click', () => {
+      if (quickOrderItem && !checkoutSubmitting) {
+        quickOrderItem.qty = Math.min(99, quickOrderItem.qty + 1);
+        updateCheckoutSummary();
+      }
+    });
     closeCheckoutBtn.addEventListener('click', closeCheckout);
     checkoutOverlay.addEventListener('click', (e) => {
       if (e.target === checkoutOverlay) closeCheckout();
@@ -1963,20 +2024,34 @@
       const fullName = `${document.getElementById('firstName').value.trim()} ${document.getElementById('lastName').value.trim()}`;
       setTimeout(() => showThanks(fullName), 320);
 
-      cart = [];
+      if (!quickOrderItem) cart = [];
       updateCartUI();
       checkoutForm.reset();
       populateWilayas();
       closeCheckout();
     });
 
-    // Boot App
-    cart = loadSavedCart();
-    renderCategories();
-    renderProducts();
-    populateWilayas();
-    updateCartUI();
-    syncClearButtons();
+    // Load the current catalog before restoring the cart.
+    async function bootCatalog() {
+      try {
+        const response = await fetch('/api/catalog', { cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok || !Array.isArray(data.products)) throw new Error('Catalog unavailable');
+        products = data.products;
+        cart = loadSavedCart();
+        renderCategories();
+        renderProducts();
+        populateWilayas();
+        updateCartUI();
+        syncClearButtons();
+      } catch (_) {
+        products = [];
+        renderCategories();
+        renderProducts();
+        showToast('تعذر تحميل المنتجات. حدّث الصفحة للمحاولة مجددًا');
+      }
+    }
+    bootCatalog();
   </script>
    <script>
     // إرسال الطلب إلى تلغرام قبل إظهار شاشة الشكر
@@ -1993,6 +2068,8 @@
         e.stopPropagation();
         if (busy) return;
         busy = true;
+        checkoutSubmitting = true;
+        updateCheckoutSummary();
 
         const btn = checkoutForm.querySelector('button[type="submit"]');
         btn.disabled = true;
@@ -2013,16 +2090,19 @@
               address: val('addressInput'),
               delivery,
               shipping: delivery === 'office' ? wilaya.office : wilaya.home,
-              items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price }))
+              items: getCheckoutItems().map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price }))
             })
           });
           if (!res.ok) throw new Error('send failed');
           sent = true;
+          checkoutSubmitting = false;
           checkoutForm.requestSubmit();
         } catch (_) {
           showToast('تعذر إرسال الطلب، حاول مرة أخرى');
         } finally {
           busy = false;
+          checkoutSubmitting = false;
+          updateCheckoutSummary();
           btn.disabled = false;
           btn.textContent = 'تأكيد وإرسال الطلب';
         }
@@ -2032,3 +2112,4 @@
   
 </body>
 </html>
+
