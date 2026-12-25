@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المنتجات | Core Tech</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1531;color:#eaf0ff;font:16px/1.6 system-ui,Arial,sans-serif}
+a{color:#9dc6ff}header{border-bottom:1px solid #304263;background:#111e3b}header,main{padding:20px max(20px,calc((100vw - 1080px)/2))}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:20px}small,.muted{color:#aabbd7}.panel{background:#142343;border:1px solid #304263;border-radius:18px;padding:22px;margin-bottom:20px}
+#login{max-width:440px;margin:40px auto}.layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.25fr);gap:20px;align-items:start}
+label{display:block;margin-top:12px;font-weight:650}input,select,textarea,button{font:inherit}input,select,textarea{display:block;width:100%;background:#0b1731;color:#f4f7ff;border:1px solid #405477;border-radius:10px;padding:10px 12px;margin-top:5px}textarea{resize:vertical}button{cursor:pointer;border:1px solid #466394;border-radius:10px;background:#20365b;color:#fff;padding:8px 15px;font-weight:650}button:disabled{opacity:.55;cursor:wait}.primary{background:#2563eb;border-color:#3975f7}.danger{color:#ffb8b8;border-color:#874949;background:#402333}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #304263}.thumb{width:52px;height:52px;border-radius:10px;background:#22395e;object-fit:cover;display:grid;place-items:center;flex-shrink:0;font-size:24px}.details{flex:1;min-width:0;overflow-wrap:anywhere}.status{padding:10px 14px;border-radius:10px;background:#1c355b;margin:0 0 15px;white-space:pre-wrap}.error{background:#452536;color:#ffd2d2}.preview{max-width:160px;max-height:120px;margin-top:10px;border-radius:10px;object-fit:contain} [hidden]{display:none!important}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.panel{padding:16px}header,main{padding:16px}}
+</style>
+</head>
+<body>
+<header><div><h1>إدارة منتجات Core Tech</h1><small>إضافة المنتجات وتحديث المتجر</small></div><div class="actions"><a href="/">العودة للمتجر</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
+<main>
+<div id="notice" class="status" role="status" hidden></div>
+<section id="login" class="panel">
+<h2>تسجيل الدخول</h2><p class="muted">أدخل كلمة مرور الإدارة للوصول إلى المنتجات.</p>
+<form id="loginForm"><label for="password">كلمة المرور</label><input type="password" id="password" autocomplete="current-password" required>
+<div class="actions"><button class="primary" type="submit">دخول</button></div></form>
+</section>
+<div id="dashboard" class="layout" hidden>
+<section class="panel" id="editor">
+<h2 id="editorTitle">إضافة منتج</h2>
+<form id="productForm">
+<label for="name">اسم المنتج</label><input id="name" maxlength="100" required>
+<label for="price">السعر بالدينار الجزائري</label><input id="price" type="number" min="1" max="100000000" step="1" required>
+<label for="category">القسم</label><select id="category" required></select>
+<label for="spec">مواصفات مختصرة</label><input id="spec" maxlength="150">
+<label for="description">وصف المنتج</label><textarea id="description" rows="3" maxlength="1000"></textarea>
+<label for="highlights">المميزات، كل ميزة في سطر</label><textarea id="highlights" rows="3" maxlength="970"></textarea>
+<label for="badge">شارة المنتج (اختياري)</label><input id="badge" maxlength="40" placeholder="جديد">
+<label for="image">صورة المنتج</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+<small>JPG أو PNG أو WebP، حتى 2 ميغابايت.</small><img id="preview" class="preview" alt="معاينة الصورة" hidden>
+<div class="actions"><button type="submit" class="primary" id="save">حفظ المنتج</button><button type="button" id="cancel" hidden>إلغاء التعديل</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="row"><h2>المنتجات</h2><small id="count"></small></div>
+<label for="search">بحث</label><input id="search" placeholder="اسم المنتج">
+<div id="list"></div>
+</section>
+</div>
+</main>
+<script src="/admin.js" defer></script>
+</body></html>
+
