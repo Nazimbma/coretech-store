@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>core Tech | متجر الإلكترونيات بتصميم Antigravity</title>
+  <meta name="claude:search" content="متجر إلكترونيات تجريبي بالعربية اسمه core Tech، تتصفح فيه المنتجات وتضيفها إلى السلة وتجرب نموذج الطلب." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 7s ease-in-out 2s infinite',
+            'float-slow': 'float 9s ease-in-out 1s infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(0.6deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+              '50%': { opacity: '0.85', transform: 'scale(1.08)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      /* Light Theme Variables */
+      --bg-gradient: radial-gradient(circle at 15% 15%, #ffffff 0%, #e7edf6 45%, #d6e0ee 100%);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.45);
+      --glass-bg-strong: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      --card-hover-shadow: 0 28px 60px rgba(15, 23, 42, 0.14), inset 0 1px 2px rgba(255, 255, 255, 1);
+      --accent-blue: #2563eb;
+      --pill-active-bg: linear-gradient(135deg, rgba(250, 204, 21, 0.85), rgba(245, 158, 11, 0.75));
+      --pill-active-text: #0f172a;
+    }
+
+    html.dark {
+      /* Deep Dark Blue Theme Variables */
+      --bg-gradient: radial-gradient(circle at 18% 12%, #0e2470 0%, #061342 42%, #030b24 100%);
+      --bg-solid: #050f33;
+      --text-primary: #f8fafc;
+      --text-secondary: #a5b4fc;
+      --glass-bg: rgba(13, 30, 88, 0.72);
+      --glass-bg-strong: rgba(10, 25, 75, 0.82);
+      --glass-border: rgba(129, 162, 255, 0.25);
+      --glass-shadow: 0 14px 32px rgba(1, 5, 20, 0.45);
+      --card-hover-shadow: 0 18px 38px rgba(37, 99, 235, 0.25);
+      --accent-blue: #3b82f6;
+      --pill-active-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.85), rgba(37, 99, 235, 0.65));
+      --pill-active-text: #ffffff;
+    }
+
+    :root {
+      --bg-solid: #e8eff8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-solid);
+      background-image: var(--bg-gradient);
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Disable heavy transitions during instant theme swap to eliminate lag */
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    /* Keep the iOS 26 toggle button smooth even during theme swap */
+    html.theme-switching .ios26-bubble {
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Liquid Glass Surface (Lightweight & Fast) */
+    .liquid-glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .liquid-glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* Ambient Orbs (Low CPU/GPU overhead) */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .product-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    .product-card:active {
+      transform: translateY(-1px);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-solid);
+      background-image: var(--bg-gradient);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100dvh;
+      overflow-x: clip;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    /* Disable heavy transitions during instant theme swap to eliminate lag */
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition-duration: 0.01ms !important;
+      animation-play-state: paused !important;
+    }
+
+    /* Keep the iOS 26 toggle button smooth even during theme swap */
+    html.theme-switching .ios26-toggle,
+    html.theme-switching .ios26-bubble,
+    html.theme-switching .ios26-toggle-label,
+    html.theme-switching .icon-moon,
+    html.theme-switching .icon-sun {
+      transition-duration: 0.4s !important;
+    }
+
+    /* Liquid Glass Surface (GPU Optimized) */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transform: translateZ(0);
+    }
+
+    .liquid-glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transform: translateZ(0);
+    }
+
+    /* Ambient Orbs (Optimized blur for smooth FPS) */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(65px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.35s ease;
+    }
+
+    .product-card {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    @media (hover: hover) {
+      .product-card:hover {
+        transform: translateY(-6px) scale(1.012);
+        box-shadow: var(--card-hover-shadow);
+      }
+    }
+
+    .product-card:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    /* ============================================================
+       iOS 26 LIQUID GLASS TOGGLE SWITCH (Matches Reference Image)
+    ============================================================ */
+    .ios26-toggle {
+      position: relative;
+      width: clamp(96px, 24vw, 118px);
+      height: clamp(40px, 9.5vw, 46px);
+      border-radius: 9999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: translateZ(0);
+      will-change: background-color, border-color, box-shadow;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Track styling: Light mode (Work / Sun) */
+    html:not(.dark) .ios26-toggle {
+      background: rgba(203, 213, 225, 0.55);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 10px 26px rgba(15, 23, 42, 0.12),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 6px rgba(148, 163, 184, 0.25);
+    }
+
+    /* Track styling: Dark mode (Sleep / Moon) */
+    html.dark .ios26-toggle {
+      background: rgba(29, 78, 216, 0.32);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      box-shadow:
+        0 10px 30px rgba(37, 99, 235, 0.48),
+        0 0 22px rgba(59, 130, 246, 0.35),
+        inset 0 1px 4px rgba(191, 219, 254, 0.45),
+        inset 0 -2px 8px rgba(3, 11, 36, 0.55);
+    }
+
+    .ios26-toggle-label {
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 2;
+      transition: opacity 0.35s ease, color 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    html.dark .label-dark {
+      opacity: 1;
+      color: #e0f2fe;
+      text-shadow: 0 0 10px rgba(96, 165, 250, 0.7);
+    }
+    html.dark .label-light {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    html:not(.dark) .label-light {
+      opacity: 1;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+    }
+    html:not(.dark) .label-dark {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    /* Sliding Glass Bubble */
+    .ios26-bubble {
+      position: absolute;
+      top: 50%;
+      width: clamp(42px, 10.5vw, 50px);
+      height: clamp(42px, 10.5vw, 50px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(0, -50%, 0);
+      will-change: left, background, box-shadow;
+      transition:
+        left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+      z-index: 3;
+    }
+
+    /* Dark Mode Bubble (Left side with Blue Moon Glow) */
+    html.dark .ios26-bubble {
+      left: -3px;
+      background: radial-gradient(circle at 30% 30%, rgba(147, 197, 253, 0.48), rgba(37, 99, 235, 0.38) 55%, rgba(15, 23, 82, 0.55) 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.75);
+      box-shadow:
+        0 0 28px rgba(59, 130, 246, 0.9),
+        0 0 12px rgba(96, 165, 250, 0.8),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 8px rgba(29, 78, 216, 0.55);
+    }
+
+    /* Light Mode Bubble (Right side with Yellow Sun Glow) */
+    html:not(.dark) .ios26-bubble {
+      left: calc(100% - clamp(40px, 10vw, 47px));
+      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.92), rgba(250, 204, 21, 0.78) 55%, rgba(245, 158, 11, 0.68) 100%);
+      border: 1.5px solid rgba(254, 249, 195, 0.95);
+      box-shadow:
+        0 0 28px rgba(250, 204, 21, 0.9),
+        0 0 14px rgba(245, 158, 11, 0.75),
+        inset 0 2px 6px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 8px rgba(217, 119, 6, 0.35);
+    }
+
+    .icon-moon, .icon-sun {
+      position: absolute;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    html.dark .icon-moon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.95));
+    }
+    html.dark .icon-sun {
+      opacity: 0;
+      transform: scale(0.4) rotate(90deg);
+    }
+
+    html:not(.dark) .icon-sun {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
+    }
+    html:not(.dark) .icon-moon {
+      opacity: 0;
+      transform: scale(0.4) rotate(-90deg);
+    }
+
+    /* Scrollbar hide for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Active Category Pill */
+    .cat-pill-active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    html:not(.dark) .cat-pill-active {
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Styled Custom Select Dropdowns for Wilaya & Commune */
+    select.liquid-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2360a5fa' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 0.85rem center;
+      background-size: 1rem;
+      padding-left: 2.5rem;
+      cursor: pointer;
+    }
+
+    /* Luxury Liquid Glass CoreTech Brand Emblem (Royal Blue & Cyan Match) */
+    .coretech-logo-mark {
+      position: relative;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 28% 20%, rgba(125, 211, 252, 0.55) 0%, rgba(29, 92, 255, 0.25) 45%, transparent 72%),
+        linear-gradient(145deg, #1d5cff 0%, #0044e6 52%, #022a9c 100%);
+      border: 1.5px solid rgba(186, 230, 253, 0.65);
+      box-shadow:
+        0 10px 26px rgba(0, 68, 230, 0.45),
+        0 0 18px rgba(14, 165, 233, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.72),
+        inset 0 -4px 10px rgba(2, 20, 79, 0.6);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .coretech-logo-mark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 45%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .group:hover .coretech-logo-mark,
+    .coretech-logo-mark:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow:
+        0 14px 32px rgba(0, 68, 230, 0.6),
+        0 0 24px rgba(56, 189, 248, 0.55),
+        inset 0 2px 6px rgba(255, 255, 255, 0.85);
+    }
+
+    /* 3D Glassy Category Icon Badges */
+    .cat-3d-icon {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 6px 14px rgba(15, 23, 42, 0.22),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
+        inset 0 -3px 6px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .cat-3d-icon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 52%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .cat-pill-active .cat-3d-icon {
+      transform: scale(1.08) translateY(-1px);
+      box-shadow:
+        0 8px 18px rgba(37, 99, 235, 0.38),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .cat-3d-all { background: linear-gradient(145deg, #60a5fa, #2563eb 65%, #1e40af); }
+    .cat-3d-chargers { background: linear-gradient(145deg, #fbbf24, #f59e0b 65%, #b45309); }
+    .cat-3d-powerbank { background: linear-gradient(145deg, #34d399, #059669 65%, #065f46); }
+    .cat-3d-airpods { background: linear-gradient(145deg, #38bdf8, #0284c7 65%, #0369a1); }
+    .cat-3d-casque { background: linear-gradient(145deg, #818cf8, #4f46e5 65%, #3730a3); }
+    .cat-3d-accessories { background: linear-gradient(145deg, #22d3ee, #0891b2 65%, #155e75); }
+    .cat-3d-misc { background: linear-gradient(145deg, #fb7185, #e11d48 65%, #9f1239); }
+    .cat-3d-speakers { background: linear-gradient(145deg, #a78bfa, #7c3aed 65%, #5b21b6); }
+    .cat-3d-cameras { background: linear-gradient(145deg, #60a5fa, #4f46e5 65%, #1e3a8a); }
+
+    /* Glass icon badges: each keeps its section colour as a tint */
+    .cat-3d-all { --c: 96, 165, 250; }
+    .cat-3d-chargers { --c: 251, 191, 36; }
+    .cat-3d-powerbank { --c: 52, 211, 153; }
+    .cat-3d-airpods { --c: 56, 189, 248; }
+    .cat-3d-casque { --c: 129, 140, 248; }
+    .cat-3d-accessories { --c: 34, 211, 238; }
+    .cat-3d-misc { --c: 251, 113, 133; }
+    .cat-3d-speakers { --c: 167, 139, 250; }
+    .cat-3d-cameras { --c: 147, 197, 253; }
+
+    .cat-3d-icon[class*="cat-3d-"] {
+      background: linear-gradient(145deg, rgba(var(--c), 0.55), rgba(var(--c), 0.16));
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.8), inset 0 -4px 8px rgba(var(--c), 0.35), 0 4px 10px rgba(15, 23, 42, 0.2);
+    }
+    html:not(.dark) .cat-3d-icon[class*="cat-3d-"] {
+      background: linear-gradient(145deg, rgba(var(--c), 0.95), rgba(var(--c), 0.65));
+    }
+
+    /* Lit state for the selected section */
+    .cat-pill-active .cat-3d-icon[class*="cat-3d-"] {
+    }
+    /* Only the symbol inside the glass lights up */
+    .cat-pill-active .cat-3d-icon svg { animation: catGlow 0.6s ease-out forwards; }
+    @media (hover: hover) {
+      #categoryFilters button:not(.cat-pill-active):hover .cat-3d-icon svg { animation: catGlow 0.6s ease-out forwards; }
+    }
+    @keyframes catGlow {
+      0% { filter: none; }
+      50% { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #fff) drop-shadow(0 0 14px rgb(var(--c))); }
+      100% { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px rgb(var(--c))); }
+    }
+
+    /* One shared glass colour for all badges; symbols keep their own glow */
+    html .cat-3d-icon[class*="cat-3d-"],
+    html .cat-pill-active .cat-3d-icon[class*="cat-3d-"] {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.75), rgba(30, 64, 175, 0.55));
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.8), inset 0 -4px 8px rgba(30, 58, 138, 0.45), 0 4px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Softer, richer light mode: no glaring white */
+    html:not(.dark) {
+      --bg-solid: #c3d2e8;
+      --bg-gradient: radial-gradient(circle at 15% 12%, #d9e4f4 0%, #c3d2e8 45%, #a9bcdc 100%);
+      --text-primary: #0b1736;
+      --text-secondary: #334155;
+      --glass-bg: linear-gradient(145deg, rgba(232, 240, 252, 0.62), rgba(180, 200, 235, 0.38));
+      --glass-bg-strong: linear-gradient(145deg, rgba(228, 237, 251, 0.82), rgba(184, 204, 237, 0.66));
+      --glass-border: rgba(59, 100, 180, 0.28);
+      --glass-shadow: 0 14px 34px rgba(30, 58, 110, 0.18), inset 0 1px 1px rgba(240, 246, 255, 0.85), inset 0 -8px 18px rgba(59, 100, 180, 0.08);
+      --card-hover-shadow: 0 24px 48px rgba(30, 64, 140, 0.28), inset 0 1px 2px rgba(240, 246, 255, 0.9);
+    }
+    html:not(.dark) .liquid-glass,
+    html:not(.dark) .liquid-glass-strong,
+    html:not(.dark) .product-card { border-color: var(--glass-border); }
+    html:not(.dark) .ambient-orb { opacity: 0.7; }
+
+    /* Universal device & small-screen refinements */
+    @media (max-width: 640px) {
+      .ambient-orb {
+        filter: blur(48px);
+        opacity: 0.45;
+      }
+      .product-card {
+        border-radius: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-cairo antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- Ambient Floating Orbs (Background Depth) -->
+  <div class="ambient-orb w-96 h-96 -top-24 -right-24 bg-blue-600/35 dark:bg-blue-500/35"></div>
+  <div class="ambient-orb w-[30rem] h-[30rem] top-1/3 -left-32 bg-indigo-500/20 dark:bg-indigo-600/30"></div>
+  <div class="ambient-orb w-80 h-80 bottom-10 right-1/4 bg-amber-300/25 dark:bg-cyan-500/20"></div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+    <nav class="max-w-7xl mx-auto liquid-glass-strong rounded-3xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="coretech-logo-mark w-12 h-12 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9 relative z-10 drop-shadow-[0_4px_10px_rgba(14,165,233,0.65)]" fill="none">
+            <defs>
+              <linearGradient id="ctGlassWhite" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="70%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#bae6fd"/>
+              </linearGradient>
+              <linearGradient id="ctGlassCyan" x1="14" y1="22" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <!-- Subtle inner cyan arc inspired by CT emblem -->
+            <path d="M43 16C34 14 21 21 19 34C17 44 23 50 32 49" stroke="url(#ctGlassCyan)" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+            <!-- Dynamic C + T Glass Monogram -->
+            <path d="M47 13C35 11 17 19 15 35C13 48 22 55 34 53L37 47C29 48 22 44 23 35C25 25 35 20 44 21L47 13Z" fill="url(#ctGlassWhite)"/>
+            <path d="M27 32L55 21L52 28L41 33L37 53L30 55L34 36L25 39L27 32Z" fill="url(#ctGlassWhite)"/>
+            <path d="M41 33L52 28L50 33L40 37Z" fill="url(#ctGlassCyan)" opacity="0.95"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-xl font-black tracking-tight">Core<span class="bg-gradient-to-l from-sky-400 via-cyan-400 to-blue-600 bg-clip-text text-transparent">Tech</span></span>
+          <span class="block text-[10px] font-bold tracking-wider opacity-75">TECH • MOBILES • ACCESSOIRES</span>
+        </div>
+      </a>
+
+      <!-- Search Bar (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+        <input
+          id="searchInputDesktop"
+          type="text"
+          placeholder="ابحث عن شاحن، سماعات، كاميرا..."
+          class="w-full rounded-2xl py-2.5 pr-11 pl-10 text-sm liquid-glass border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-400/70 placeholder:opacity-60 transition-all"
+        />
+        <svg class="w-5 h-5 absolute right-3.5 top-1/2 -translate-y-1/2 opacity-60 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+        </svg>
+        <button
+          id="clearSearchDesktop"
+          type="button"
+          aria-label="مسح البحث"
+          class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full liquid-glass text-xs font-bold flex items-center justify-center opacity-75 hover:opacity-100 transition"
+        >✕</button>
+      </div>
+
+      <!-- Right Actions: iOS 26 Liquid Glass Toggle & Cart -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- iOS 26 Liquid Glass Theme Switch -->
+        <button
+          id="themeToggle"
+          type="button"
+          dir="ltr"
+          class="ios26-toggle"
+          aria-label="تبديل الوضع الليلي والنهاري"
+          title="تبديل الوضع الليلي / النهاري"
+        >
+          <span class="ios26-toggle-label label-light">Light</span>
+          <span class="ios26-toggle-label label-dark">Dark</span>
+
+          <span class="ios26-bubble">
+            <!-- Blue Moon Icon (Dark Mode) -->
+            <svg class="icon-moon w-6 h-6 text-blue-100" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.64 13a1 1 0 00-1.05-.14 8.05 8.05 0 01-3.37.73 8.15 8.15 0 01-8.14-8.1 8.59 8.59 0 01.25-2A1 1 0 008 2.36a10.14 10.14 0 1014 11.69 1 1 0 00-.36-1.05z"/>
+            </svg>
+            <!-- Yellow Sun Icon (Light Mode) -->
+            <svg class="icon-sun w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="5"/>
+              <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Shopping Cart Button -->
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative p-3 rounded-2xl liquid-glass hover:scale-105 active:scale-95 transition-all"
+          aria-label="سلة المشتريات"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span
+            id="cartCountBadge"
+            class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 text-white text-xs font-extrabold flex items-center justify-center shadow-lg border border-white/60"
+          >0</span>
+        </button>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="w-full md:hidden relative mt-1">
+        <input
+          id="searchInputMobile"
+          type="text"
+          placeholder="ابحث عن منتج في core Tech..."
+          class="w-full rounded-2xl py-2.5 pr-10 pl-10 text-sm liquid-glass border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-400/70 placeholder:opacity-60"
+        />
+        <svg class="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 opacity-60 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+        </svg>
+        <button
+          id="clearSearchMobile"
+          type="button"
+          aria-label="مسح البحث"
+          class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full liquid-glass text-xs font-bold flex items-center justify-center opacity-75 hover:opacity-100 transition"
+        >✕</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20">
+
+    <!-- Hero Section (Antigravity Floating Showcase) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 sm:mb-16">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] tracking-tight">
+          تكنولوجيا المستقبل بين يديك في
+          <span class="bg-gradient-to-l from-blue-500 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">core Tech</span>
+        </h1>
+
+        <p class="text-base sm:text-lg opacity-80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          اكتشف أحدث الشواحن السريعة، الباور بانك، سماعات AirPods و Casque، الكاميرات، مكبرات الصوت، والإكسسوارات الأصلية بتجربة تسوق سلسة وسريعة ومريحة للعين.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a
+            href="#products-section"
+            class="px-7 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-600/35 hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+          >
+            <span>تصفح المنتجات</span>
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            onclick="filterByCategory('airpods'); document.getElementById('products-section').scrollIntoView({behavior:'smooth'});"
+            class="px-7 py-3.5 rounded-2xl font-bold liquid-glass hover:scale-105 active:scale-95 transition-all"
+          >
+            عروض AirPods الجديدة
+          </button>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0 pt-4">
+          <div class="liquid-glass rounded-2xl p-3 text-center">
+            <div class="text-xl font-black text-blue-600 dark:text-blue-400">+8</div>
+            <div class="text-[11px] sm:text-xs opacity-75 font-semibold">أقسام متخصصة</div>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3 text-center">
+            <div class="text-xl font-black text-blue-600 dark:text-blue-400">100%</div>
+            <div class="text-[11px] sm:text-xs opacity-75 font-semibold">جودة مضمونة</div>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3 text-center">
+            <div class="text-xl font-black text-blue-600 dark:text-blue-400">58</div>
+            <div class="text-[11px] sm:text-xs opacity-75 font-semibold">ولاية توصيل</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Antigravity Card Visual -->
+      <div class="lg:col-span-5 relative flex items-center justify-center">
+        <div
+          onclick="openProductModal(7)"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal(7);}"
+          class="liquid-glass-strong rounded-[2.5rem] p-6 sm:p-8 w-full max-w-md relative overflow-hidden cursor-pointer group hover:scale-[1.02] transition-all duration-300"
+        >
+          <div class="absolute -top-12 -left-12 w-40 h-40 rounded-full bg-blue-500/25 blur-2xl"></div>
+          <div class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-amber-400/20 blur-2xl"></div>
+
+          <div class="flex items-center justify-between mb-5 relative z-10">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-600 dark:text-blue-300 border border-blue-400/30">الأكثر مبيعاً</span>
+            <span class="text-sm font-extrabold">core Tech Edition</span>
+          </div>
+
+          <!-- Product Showcase Image -->
+          <div class="w-full h-48 mx-auto my-2 flex items-center justify-center relative z-10 rounded-3xl overflow-hidden border border-white/20 bg-gradient-to-br from-blue-500/25 to-indigo-600/20">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Ctext x=%22400%22 y=%22380%22 font-size=%22240%22 text-anchor=%22middle%22%3E🎧%3C/text%3E%3C/svg%3E"
+              alt="سماعة Casque Pro ANC"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+
+          <div class="text-center relative z-10 mt-4">
+            <h3 class="text-xl font-extrabold">سماعة Casque Pro ANC</h3>
+            <p class="text-xs opacity-75 mt-1">عزل ضوضاء فائق • بطارية 45 ساعة</p>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/15">
+              <span class="text-2xl font-black text-blue-600 dark:text-blue-400">12,500 د.ج</span>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); addToCartById(7)"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition-all active:scale-95"
+              >
+                + أضف للسلة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Floating Mini Badge -->
+        <div class="hidden sm:flex items-center gap-2.5 liquid-glass rounded-2xl px-4 py-2.5 absolute -bottom-4 -right-2 shadow-xl">
+          <span class="w-8 h-8 rounded-xl bg-amber-400/25 text-amber-500 flex items-center justify-center text-lg">⚡</span>
+          <div>
+            <div class="text-xs font-extrabold">شحن فائق 100W</div>
+            <div class="text-[10px] opacity-75">تقنية GaN الذكية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Filter Section -->
+    <section id="products-section" class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black">أقسام المتجر</h2>
+          <p class="text-sm opacity-75 mt-1">اختر القسم المناسب لك لتصفية المنتجات فوراً</p>
+        </div>
+        <div id="resultsCount" class="text-sm font-bold opacity-80 liquid-glass px-4 py-1.5 rounded-full self-start sm:self-auto">
+          عرض 16 منتج
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Pills -->
+      <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar px-2 py-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden liquid-glass rounded-3xl p-12 text-center my-8">
+        <div class="text-5xl mb-3">🔍</div>
+        <h3 class="text-xl font-extrabold mb-1">لا توجد منتجات مطابقة</h3>
+        <p class="text-sm opacity-75 mb-4">جرب البحث بكلمة أخرى أو اختر قسم "الكل".</p>
+        <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-500 transition">
+          إعادة ضبط البحث
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+    <div class="liquid-glass-strong rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5 text-center md:text-right">
+        <div class="coretech-logo-mark w-12 h-12 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9 relative z-10" fill="none">
+            <path d="M47 13C35 11 17 19 15 35C13 48 22 55 34 53L37 47C29 48 22 44 23 35C25 25 35 20 44 21L47 13Z" fill="#ffffff"/>
+            <path d="M27 32L55 21L52 28L41 33L37 53L30 55L34 36L25 39L27 32Z" fill="#e9d5ff"/>
+            <path d="M41 33L52 28L50 33L40 37Z" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-2xl font-black">Core<span class="bg-gradient-to-l from-sky-400 via-cyan-400 to-blue-600 bg-clip-text text-transparent">Tech</span></div>
+          <p class="text-xs sm:text-sm opacity-75 mt-0.5">TECH • MOBILES • ACCESSOIRES — متجرك للإلكترونيات في الجزائر.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold opacity-80">
+        <button onclick="filterByCategory('chargers'); window.scrollTo({top: 520, behavior:'smooth'})" class="hover:text-blue-500 transition">الشواحن</button>
+        <button onclick="filterByCategory('powerbank'); window.scrollTo({top: 520, behavior:'smooth'})" class="hover:text-blue-500 transition">Power Bank</button>
+        <button onclick="filterByCategory('airpods'); window.scrollTo({top: 520, behavior:'smooth'})" class="hover:text-blue-500 transition">AirPods</button>
+        <button onclick="filterByCategory('cameras'); window.scrollTo({top: 520, behavior:'smooth'})" class="hover:text-blue-500 transition">الكاميرات</button>
+      </div>
+      <div class="text-xs opacity-65 text-center md:text-left">
+        © 2026 core Tech • جميع الحقوق محفوظة
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Slide-Over Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 bg-slate-950/55 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 left-0 h-full w-full max-w-md z-50 liquid-glass-strong border-r border-white/25 transform -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-white/15 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🛒</span>
+        <h3 class="text-xl font-black">سلة المشتريات</h3>
+      </div>
+      <button id="closeCartBtn" class="p-2 rounded-xl liquid-glass hover:scale-105 transition" aria-label="إغلاق السلة">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-5 border-t border-white/15 space-y-4">
+      <div class="flex items-center justify-between text-lg font-black">
+        <span>المجموع الكلي:</span>
+        <span id="cartTotalPrice" class="text-blue-600 dark:text-blue-400">0 د.ج</span>
+      </div>
+      <button
+        id="checkoutBtn"
+        class="w-full py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-600/30 active:scale-[0.98] transition-all"
+      >
+        تأكيد الطلب الآن
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-2rem)] max-w-md liquid-glass-strong px-4 sm:px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold opacity-0 pointer-events-none translate-y-4 transition-all duration-300"
+  >
+    <span class="w-6 h-6 shrink-0 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center">✓</span>
+    <span id="toastMessage" class="leading-snug">تمت الإضافة إلى السلة</span>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div
+    id="productOverlay"
+    class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+  >
+    <div
+      id="productModal"
+      class="liquid-glass-strong w-full max-w-2xl rounded-3xl p-5 sm:p-7 border border-white/25 shadow-2xl transform scale-95 transition-transform duration-300 my-auto"
+    >
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/15">
+        <div class="flex items-center gap-2.5">
+          <span id="modalProductCategory" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-600 dark:text-blue-300 border border-blue-400/30">
+            القسم
+          </span>
+        </div>
+        <button id="closeProductBtn" type="button" class="p-2 rounded-xl liquid-glass hover:scale-105 transition" aria-label="إغلاق تفاصيل المنتج">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div id="modalProductVisual" class="sm:col-span-5 h-52 rounded-3xl border border-white/25 flex items-center justify-center text-7xl shadow-xl">
+          ⚡
+        </div>
+
+        <div class="sm:col-span-7 space-y-4">
+          <div>
+            <h3 id="modalProductName" class="text-2xl font-black leading-snug">اسم المنتج</h3>
+            <p id="modalProductSpec" class="text-sm opacity-80 mt-2 leading-relaxed">وصف ومواصفات المنتج</p>
+
+            <!-- Dedicated Product Description Box -->
+            <div class="liquid-glass rounded-2xl p-3.5 mt-3.5 border border-white/20 space-y-2">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-blue-600 dark:text-blue-300">
+                <span>📝</span>
+                <span>وصف المنتج</span>
+              </div>
+              <p id="modalProductDescription" class="text-xs sm:text-sm opacity-85 leading-relaxed">
+                وصف تفصيلي للمنتج.
+              </p>
+              <ul id="modalProductHighlights" class="space-y-1 text-xs opacity-80 pt-1"></ul>
+            </div>
+          </div>
+
+          <div class="liquid-glass rounded-2xl p-3.5 space-y-1.5 text-xs border border-white/15">
+            <div class="flex items-center justify-between">
+              <span class="opacity-70">الضمان:</span>
+              <span class="font-bold">ضمان core Tech الأصلي</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="opacity-70">التوصيل:</span>
+              <span class="font-bold text-emerald-500">متوفر إلى 58 ولاية (منزل / مكتب)</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <div>
+              <span id="modalProductPriceLabel" class="block text-[11px] opacity-65">السعر (1 قطعة)</span>
+              <span id="modalProductPrice" class="text-2xl font-black text-blue-600 dark:text-blue-400">0 د.ج</span>
+            </div>
+
+            <div class="flex items-center gap-2 liquid-glass rounded-2xl p-1.5">
+              <button id="modalQtyMinus" type="button" class="w-8 h-8 rounded-xl font-black hover:bg-red-500/20 transition">-</button>
+              <span id="modalQtyValue" class="w-6 text-center text-sm font-extrabold">1</span>
+              <button id="modalQtyPlus" type="button" class="w-8 h-8 rounded-xl font-black hover:bg-blue-500/20 transition">+</button>
+            </div>
+          </div>
+
+          <button
+            id="modalAddToCartBtn"
+            type="button"
+            class="w-full py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-600/30 active:scale-[0.98] transition-all"
+          >
+            أضف إلى السلة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation (Checkout) Modal -->
+  <div
+    id="checkoutOverlay"
+    class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+  >
+    <div
+      id="checkoutModal"
+      class="liquid-glass-strong w-full max-w-2xl rounded-3xl p-5 sm:p-7 border border-white/25 shadow-2xl transform scale-95 transition-transform duration-300 my-auto max-h-[92vh] overflow-y-auto"
+    >
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/15">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-lg">
+            📦
+          </div>
+          <div>
+            <h3 class="text-xl font-black">تأكيد الطلب</h3>
+            <p class="text-xs opacity-75">أدخل معلومات التوصيل لإتمام طلبك من core Tech</p>
+          </div>
+        </div>
+        <button id="closeCheckoutBtn" type="button" class="p-2 rounded-xl liquid-glass hover:scale-105 transition" aria-label="إغلاق نافذة تأكيد الطلب">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkoutForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- First Name -->
+          <div>
+            <label for="firstName" class="block text-xs font-bold mb-1.5 opacity-90">الاسم <span class="text-red-400">*</span></label>
+            <input
+              id="firstName"
+              type="text"
+              required
+              placeholder="مثال: محمد"
+              class="w-full rounded-2xl px-4 py-2.5 text-sm liquid-glass border border-white/25 focus:outline-none focus:ring-2 focus:ring-blue-400/70"
+            />
+          </div>
+          <!-- Last Name -->
+          <div>
+            <label for="lastName" class="block text-xs font-bold mb-1.5 opacity-90">اللقب <span class="text-red-400">*</span></label>
+            <input
+              id="lastName"
+              type="text"
+              required
+              placeholder="مثال: بن علي"
+              class="w-full rounded-2xl px-4 py-2.5 text-sm liquid-glass border border-white/25 focus:outline-none focus:ring-2 focus:ring-blue-400/70"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Phone Number -->
+          <div>
+            <label for="phoneInput" class="block text-xs font-bold mb-1.5 opacity-90">رقم الهاتف <span class="text-red-400">*</span></label>
+            <input
+              id="phoneInput"
+              type="tel"
+              required
+              dir="ltr"
+              maxlength="10"
+              pattern="0[567][0-9]{8}"
+              inputmode="numeric"
+              placeholder="05 / 06 / 07 XX XX XX XX"
+              title="يجب إدخال رقم هاتف جزائري صحيح مكون من 10 أرقام يبدأ بـ 05 أو 06 أو 07"
+              class="w-full rounded-2xl px-4 py-2.5 text-sm text-right liquid-glass border border-white/25 focus:outline-none focus:ring-2 focus:ring-blue-400/70"
+            />
+            <span id="phoneHint" class="block text-[10px] opacity-65 mt-1">10 أرقام تبدأ بـ 05 أو 06 أو 07</span>
+          </div>
+
+          <!-- Wilaya Select -->
+          <div>
+            <label for="wilayaSelect" class="block text-xs font-bold mb-1.5 opacity-90">الولاية (58 ولاية) <span class="text-red-400">*</span></label>
+            <select
+              id="wilayaSelect"
+              required
+              class="liquid-select w-full rounded-2xl px-4 py-2.5 text-sm liquid-glass border border-white/25 focus:outline-none focus:ring-2 focus:ring-blue-400/70 transition-all"
+            >
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Delivery Method Toggle (Home vs Office / Stop Desk) -->
+        <div>
+          <span class="block text-xs font-bold mb-2 opacity-90">طريقة التوصيل <span class="text-red-400">*</span></span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="deliveryType" value="home" checked class="peer hidden" />
+              <div class="liquid-glass rounded-2xl p-3.5 border border-white/25 flex items-center justify-between transition-all peer-checked:border-blue-500 peer-checked:bg-blue-500/20 peer-checked:shadow-lg peer-checked:shadow-blue-500/20">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-2xl">🏠</span>
+                  <div>
+                    <div class="text-sm font-extrabold">توصيل إلى المنزل</div>
+                    <div class="text-[11px] opacity-75">حتى باب بيتك</div>
+                  </div>
+                </div>
+                <span id="homePriceLabel" class="text-sm font-black text-blue-600 dark:text-blue-400">600 د.ج</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="deliveryType" value="office" class="peer hidden" />
+              <div class="liquid-glass rounded-2xl p-3.5 border border-white/25 flex items-center justify-between transition-all peer-checked:border-blue-500 peer-checked:bg-blue-500/20 peer-checked:shadow-lg peer-checked:shadow-blue-500/20">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-2xl">🏢</span>
+                  <div>
+                    <div class="text-sm font-extrabold">توصيل إلى المكتب</div>
+                    <div class="text-[11px] opacity-75">Stop Desk (أوفر)</div>
+                  </div>
+                </div>
+                <span id="officePriceLabel" class="text-sm font-black text-emerald-600 dark:text-emerald-400">400 د.ج</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Commune / Address -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="communeSelect" class="block text-xs font-bold mb-1.5 opacity-90">البلدية <span class="text-red-400">*</span></label>
+            <select
+              id="communeSelect"
+              required
+              class="liquid-select w-full rounded-2xl px-4 py-2.5 text-sm liquid-glass border border-white/25 focus:outline-none focus:ring-2 focus:ring-blue-400/70 transition-all"
+            >
+              <!-- Populated automatically based on selected Wilaya -->
+            </select>
+          </div>
+          <div>
+            <label for="addressInput" class="block text-xs font-bold mb-1.5 opacity-90">العنوان / ملاحظات إضافية</label>
+            <input
+              id="addressInput"
+              type="text"
+              placeholder="الحي، الشارع، أو توضيح للموزع"
+              class="w-full rounded-2xl px-4 py-2.5 text-sm liquid-glass border border-white/25 focus:outline-none focus:ring-2 focus:ring-blue-400/70"
+            />
+          </div>
+        </div>
+
+        <!-- Order Summary Box -->
+        <div class="liquid-glass rounded-2xl p-4 space-y-2 text-sm border border-white/20">
+          <div class="flex items-center justify-between">
+            <span class="opacity-75">مجموع المنتجات:</span>
+            <span id="summarySubtotal" class="font-bold">0 د.ج</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="opacity-75">التوصيل (<span id="summaryDeliveryType">للمنزل</span>):</span>
+            <span id="summaryShipping" class="font-bold text-blue-600 dark:text-blue-400">0 د.ج</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/15 text-base font-black">
+            <span>الإجمالي النهائي:</span>
+            <span id="summaryGrandTotal" class="text-emerald-500">0 د.ج</span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-600/30 active:scale-[0.98] transition-all"
+        >
+          تأكيد وإرسال الطلب
+        </button>
+      </form>
+    </div>
+  </div>
+
+  
+  <!-- شاشة الشكر -->
+  <style>
+    #ty{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:12px;background:rgba(2,8,32,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    #ty.on{display:grid}
+    #ty canvas{display:none}
+    #tyCard{width:min(380px,100%);text-align:center;color:#f8fafc;padding:clamp(16px,3.5vh,28px) 22px;border-radius:24px;background:#0a1c5c;border:1px solid rgba(147,197,253,.25);box-shadow:0 24px 60px rgba(0,0,0,.45);animation:tyIn .35s ease-out}
+    .tyBadge{width:clamp(48px,9vh,68px);aspect-ratio:1;margin:0 auto clamp(8px,1.6vh,14px);display:grid;place-items:center;border-radius:50%;background:#facc15}
+    .tyBadge svg{width:58%;fill:none;stroke:#0a1c5c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .tyCheck{stroke-dasharray:24;stroke-dashoffset:24;animation:tyDraw .5s .25s ease forwards}
+    #tyCard h2{font-size:clamp(1.1rem,3vh,1.4rem);font-weight:800;line-height:1.5}
+    #tyCard p{margin-top:4px;font-size:.85rem;line-height:1.7;color:#c7d2fe}
+    #tySteps{display:flex;margin-top:clamp(10px,2.4vh,20px);padding:clamp(8px,1.6vh,14px) 0;border-block:1px solid rgba(147,197,253,.2);font-size:.72rem}
+    #tySteps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+    #tySteps svg{width:22px;height:22px;fill:none;stroke:#93c5fd;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    #tySteps li:first-child svg{stroke:#facc15}
+    #tyStars{margin-top:clamp(8px,1.8vh,14px);direction:ltr}
+    #tyStars button{padding:0 3px}
+    #tyStars svg{width:28px;height:28px;fill:none;stroke:#94a3b8;stroke-width:1.4;stroke-linejoin:round}
+    #tyStars button.lit svg{fill:#facc15;stroke:#facc15}
+    #tyNote{min-height:3.4em}
+    #tyClose{width:100%;padding:clamp(8px,1.4vh,11px);border-radius:12px;font-weight:800;background:#facc15;color:#0f172a}
+    @media (max-height:460px){#tySteps,.tyBadge{display:none}}
+    @keyframes tyIn{from{opacity:0;transform:translateY(12px)}}
+    @keyframes tyDraw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){#tyCard,.tyCheck{animation:none;stroke-dashoffset:0}}
+  </style>
+  <div id="ty" role="dialog" aria-modal="true" aria-labelledby="tyTitle">
+    <canvas></canvas>
+    <div id="tyCard">
+      <div class="tyBadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tyCheck" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="tyTitle"></h2>
+      <p>نقدّر ثقتك بنا. سنتصل بك قريباً لتأكيد طلبك.</p>
+      <ul id="tySteps"><li><span><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span>استلام الطلب</li><li><span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>مكالمة التأكيد</li><li><span><svg viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>التوصيل</li></ul>
+      <div id="tyStars" aria-label="قيّم تجربتك"></div>
+      <p id="tyNote" aria-live="polite">كيف كانت تجربة الطلب؟ اضغط على النجوم</p>
+      <button type="button" id="tyClose">متابعة التسوق</button>
+    </div>
+  </div>
+  <script>
+    const showThanks = (() => {
+      const box = document.getElementById('ty'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+      const stars = document.getElementById('tyStars'), note = document.getElementById('tyNote'), close = document.getElementById('tyClose');
+      const initial = note.textContent;
+      let bits = [], frame = 0;
+      function burst(x, y) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        for (let i = 0; i < 140; i++) {
+          const a = Math.random() * 6.283, v = 3 + Math.random() * 9;
+          bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, life: 110, c: ['#facc15','#3b82f6','#7dd3fc','#fff'][i % 4] });
+        }
+        if (!frame) tick();
+      }
+      function tick() {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        bits = bits.filter(b => b.life-- > 0);
+        for (const b of bits) {
+          b.vy += .22; b.vx *= .98; b.x += b.vx; b.y += b.vy;
+          ctx.fillStyle = b.c;
+          ctx.fillRect(b.x, b.y, 7, 4 + 4 * Math.abs(Math.sin(b.life / 6)));
+        }
+        frame = bits.length ? requestAnimationFrame(tick) : 0;
+      }
+      for (let n = 1; n <= 5; n++) {
+        const s = document.createElement('button');
+        s.type = 'button'; s.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/></svg>'; s.setAttribute('aria-label', n + ' من 5');
+        s.onclick = () => {
+          [...stars.children].forEach((el, i) => el.classList.toggle('lit', i < n));
+          note.textContent = n >= 4 ? 'أسعدتنا كثيراً، شكراً لك!' : 'شكراً لصراحتك، سنعمل على أن نكون أفضل.';
+          
+        };
+        stars.appendChild(s);
+      }
+      function hide() { box.classList.remove('on'); bits = []; document.body.style.overflow = ''; }
+      close.onclick = hide;
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) hide(); });
+      return name => {
+        document.getElementById('tyTitle').textContent = 'شكراً لك يا ' + name + '!';
+        note.textContent = initial;
+        [...stars.children].forEach(el => el.classList.remove('lit'));
+        box.classList.add('on');
+        cv.width = innerWidth; cv.height = innerHeight;
+        document.body.style.overflow = 'hidden';
+        close.focus({ preventScroll: true });
+      };
+    })();
+  </script>
+
+  <script>
+    // 1. All 8 Store Categories
+    const categories = [
+      { id: 'all', name: 'الكل', icon: '✨' },
+      { id: 'chargers', name: 'قسم الشواحن', icon: '⚡' },
+      { id: 'powerbank', name: 'قسم POWER BANK', icon: '🔋' },
+      { id: 'airpods', name: 'قسم سماعات air pods', icon: '🎧' },
+      { id: 'casque', name: 'قسم سماعات casque', icon: '🎵' },
+      { id: 'accessories', name: 'قسم acecoire', icon: '🔌' },
+      { id: 'misc', name: 'قسم الكتونيات متنوعة', icon: '⌚' },
+      { id: 'speakers', name: 'قسم مكبرات الصوط', icon: '🔊' },
+      { id: 'cameras', name: 'قسم الكمرات', icon: '📷' }
+    ];
+
+    function getCategory3DIcon(catId) {
+      const svgs = {
+        all: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`,
+        chargers: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 8V3M15 8V3M13 11l-3 4h4l-3 4"/></svg>`,
+        powerbank: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M13 9l-3 5h4l-3 5"/></svg>`,
+        airpods: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3a4 4 0 0 0 0 8h1v8a1.5 1.5 0 0 0 3 0V7a4 4 0 0 0-4-4zM17 3a3.5 3.5 0 0 0-2 .7M15 10.5c.3.2.6.3 1 .4V19a1.5 1.5 0 0 0 3 0v-8.5A4 4 0 0 0 20.5 7"/></svg>`,
+        casque: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>`,
+        accessories: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v4M5 7h4v5H5zM7 12v4a4 4 0 0 0 8 0V8a3 3 0 0 1 3-3h1"/><path d="M18 3h3v4h-3z"/></svg>`,
+        misc: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="4"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 9v3l2 1"/></svg>`,
+        speakers: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="15" r="4"/><circle cx="12" cy="6.5" r="1.5"/></svg>`,
+        cameras: `<svg class="w-5 h-5 text-white relative z-10 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>`
+      };
+      return `<span class="cat-3d-icon cat-3d-${catId}">${svgs[catId] || svgs.all}</span>`;
+    }
+
+    // All 58 Algerian Wilayas (Sorted 01 to 58) with Shipping Prices & Main Communes
+    const wilayas = [
+      { code: '01', name: '01 - أدرار', home: 1100, office: 750, communes: ['أدرار', 'رقان', 'تسابيت', 'زاوية كنتة', 'فنوغيل', 'سالي', 'أوقروت', 'تامست'] },
+      { code: '02', name: '02 - الشلف', home: 600, office: 400, communes: ['الشلف', 'تنس', 'وادي الفضة', 'أبو الحسن', 'عين مران', 'بوقادير', 'الكريمية', 'الشطية', 'سنجاس'] },
+      { code: '03', name: '03 - الأغواط', home: 750, office: 500, communes: ['الأغواط', 'أفلو', 'عين ماضي', 'حاسي الرمل', 'قصر الحيران', 'البيضاء', 'سيدي مخلوف'] },
+      { code: '04', name: '04 - أم البواقي', home: 650, office: 450, communes: ['أم البواقي', 'عين البيضاء', 'عين مليلة', 'مسكيانة', 'سيقوس', 'عين فكرون', 'سوق نعمان'] },
+      { code: '05', name: '05 - باتنة', home: 650, office: 450, communes: ['باتنة', 'بريكة', 'عين التوتة', 'آريس', 'مروانة', 'تازولت', 'نقاوس', 'سريانة', 'الشمرة'] },
+      { code: '06', name: '06 - بجاية', home: 600, office: 400, communes: ['بجاية', 'أقبو', 'تازملت', 'خراطة', 'أميزور', 'سيدي عيش', 'القصر', 'تيشي', 'سوق الاثنين'] },
+      { code: '07', name: '07 - بسكرة', home: 700, office: 450, communes: ['بسكرة', 'طولقة', 'سيدي عقبة', 'أورلال', 'زريبة الوادي', 'جمورة', 'الحاجب', 'الوطاية'] },
+      { code: '08', name: '08 - بشار', home: 950, office: 650, communes: ['بشار', 'القنادسة', 'العبادلة', 'تاغيت', 'بني ونيف', 'إقلي', 'لحمر'] },
+      { code: '09', name: '09 - البليدة', home: 500, office: 300, communes: ['البليدة', 'بوفاريك', 'الأربعاء', 'مفتاح', 'العفرون', 'أولاد يعيش', 'بوقرة', 'موزاية', 'الشبلي', 'بني مراد'] },
+      { code: '10', name: '10 - البويرة', home: 550, office: 350, communes: ['البويرة', 'الأخضرية', 'سور الغزلان', 'عين بسام', 'مشدالة', 'بشلول', 'قادرية', 'حيزر'] },
+      { code: '11', name: '11 - تمنراست', home: 1200, office: 850, communes: ['تمنراست', 'أبلسة', 'تاظروك', 'إدلس', 'عين أمقل'] },
+      { code: '12', name: '12 - تبسة', home: 700, office: 450, communes: ['تبسة', 'بئر العاتر', 'الشريعة', 'الونزة', 'العوينات', 'مرسط', 'الماء الأبيض'] },
+      { code: '13', name: '13 - تلمسان', home: 650, office: 450, communes: ['تلمسان', 'مغنية', 'شتوان', 'منصورة', 'الغزوات', 'الرمشي', 'سبدو', 'ندروما', 'سيدي الجيلالي'] },
+      { code: '14', name: '14 - تيارت', home: 700, office: 450, communes: ['تيارت', 'السوقر', 'فرندة', 'مهدية', 'قصر الشلالة', 'الرحوية', 'مدروسة', 'تخمرت'] },
+      { code: '15', name: '15 - تيزي وزو', home: 600, office: 400, communes: ['تيزي وزو', 'ذراع بن خدة', 'عزازقة', 'الأربعاء ناث إيراثن', 'تيقزيرت', 'عين الحمام', 'ذراع الميزان', 'بوغني'] },
+      { code: '16', name: '16 - الجزائر العاصمة', home: 400, office: 250, communes: ['سطاوالي', 'باب الزوار', 'حيدرة', 'بئر مراد رايس', 'الأبيار', 'زرالدة', 'الشراقة', 'دالي إبراهيم', 'الدرارية', 'الحراش', 'الرويبة', 'برج الكيفان', 'الجزائر الوسطى', 'باب الوادي', 'القبة', 'بئر خادم'] },
+      { code: '17', name: '17 - الجلفة', home: 750, office: 500, communes: ['الجلفة', 'عين وسارة', 'مسعد', 'حاسي بحبح', 'الشارف', 'الإدريسية', 'دار الشيوخ', 'البيرين'] },
+      { code: '18', name: '18 - جيجل', home: 650, office: 400, communes: ['جيجل', 'الطاهير', 'الميلية', 'العوانة', 'زيامة منصورية', 'الشقفة', 'سيدي معروف'] },
+      { code: '19', name: '19 - سطيف', home: 600, office: 400, communes: ['سطيف', 'العلمة', 'عين ولمان', 'عين أزال', 'بوقاعة', 'عين الكبيرة', 'بني ورتيلان', 'حمام السخنة'] },
+      { code: '20', name: '20 - سعيدة', home: 700, office: 450, communes: ['سعيدة', 'عين الحجر', 'أولاد ابراهيم', 'الحساسنة', 'سيدي بوبكر', 'يوب'] },
+      { code: '21', name: '21 - سكيكدة', home: 650, office: 400, communes: ['سكيكدة', 'القل', 'عزابة', 'الحروش', 'تمالوس', 'رمضان جمال', 'بن عزوز'] },
+      { code: '22', name: '22 - سيدي بلعباس', home: 650, office: 450, communes: ['سيدي بلعباس', 'تلاغ', 'سفيزف', 'ابن باديس', 'راس الماء', 'عين البرد', 'مرين'] },
+      { code: '23', name: '23 - عنابة', home: 600, office: 400, communes: ['عنابة', 'البوني', 'الحجار', 'برحال', 'سيدي عمار', 'عين الباردة', 'سرايدي'] },
+      { code: '24', name: '24 - قالمة', home: 650, office: 450, communes: ['قالمة', 'وادي الزناتي', 'بوشقوف', 'هيليوبوليس', 'حمام دباغ', 'قلعة بوصبع'] },
+      { code: '25', name: '25 - قسنطينة', home: 600, office: 400, communes: ['قسنطينة', 'الخروب', 'علي منجلي', 'ديدوش مراد', 'حامة بوزيان', 'عين السمارة', 'زيغود يوسف', 'بني حميدان'] },
+      { code: '26', name: '26 - المدية', home: 550, office: 350, communes: ['المدية', 'البرواقية', 'قصر البخاري', 'تابلاط', 'عين بوسيف', 'بني سليمان', 'وزرة'] },
+      { code: '27', name: '27 - مستغانم', home: 650, office: 400, communes: ['مستغانم', 'عين تادلس', 'سيدي علي', 'حاسي ماماش', 'مزغران', 'بوقيراط', 'عشعاشة'] },
+      { code: '28', name: '28 - المسيلة', home: 650, office: 450, communes: ['المسيلة', 'بوسعادة', 'سيدي عيسى', 'مقرة', 'حمام الضلعة', 'عين الملح', 'أولاد دراج'] },
+      { code: '29', name: '29 - معسكر', home: 650, office: 450, communes: ['معسكر', 'سيق', 'المحمدية', 'تيغنيف', 'غريس', 'عين فكان', 'وادي التاغية'] },
+      { code: '30', name: '30 - ورقلة', home: 850, office: 550, communes: ['ورقلة', 'حاسي مسعود', 'الرويسات', 'سيدي خويلد', 'عين البيضاء', 'أنقوسة', 'حاسي بن عبد الله'] },
+      { code: '31', name: '31 - وهران', home: 600, office: 400, communes: ['وهران', 'بئر الجير', 'السانية', 'أرزيو', 'عين الترك', 'قديل', 'بطيوة', 'وادي تليلات', 'مرسى الكبير', 'حاسي بونيف'] },
+      { code: '32', name: '32 - البيض', home: 850, office: 550, communes: ['البيض', 'الأبيض سيدي الشيخ', 'بوقطب', 'بريزينة', 'بوسمغون', 'رقاصة'] },
+      { code: '33', name: '33 - إليزي', home: 1300, office: 900, communes: ['إليزي', 'عين أمناس', 'برج عمر إدريس', 'دبداب'] },
+      { code: '34', name: '34 - برج بوعريريج', home: 600, office: 400, communes: ['برج بوعريريج', 'رأس الوادي', 'المنصورة', 'مجانة', 'عين تاغروت', 'الحمادية', 'بليمور'] },
+      { code: '35', name: '35 - بومرداس', home: 500, office: 300, communes: ['بومرداس', 'بودواو', 'برج منايل', 'دلس', 'خميس الخشنة', 'الثنية', 'الرغاية', 'يسر', 'قورصو', 'أولاد موسى'] },
+      { code: '36', name: '36 - الطارف', home: 650, office: 450, communes: ['الطارف', 'القالة', 'الذرعان', 'بوحجار', 'بن مهيدي', 'البسباس'] },
+      { code: '37', name: '37 - تندوف', home: 1300, office: 900, communes: ['تندوف', 'أم العسل'] },
+      { code: '38', name: '38 - تيسمسيلت', home: 650, office: 450, communes: ['تيسمسيلت', 'ثنية الحد', 'لرجام', 'برج بونعامة', 'خميستي', 'الأزهرية'] },
+      { code: '39', name: '39 - الوادي', home: 800, office: 500, communes: ['الوادي', 'قمار', 'الرباح', 'الرقيبة', 'حاسي خليفة', 'البياضة', 'طالب العربي'] },
+      { code: '40', name: '40 - خنشلة', home: 700, office: 450, communes: ['خنشلة', 'قايس', 'ششار', 'أولاد رشاش', 'بابار', 'عين الطويلة', 'الحامة'] },
+      { code: '41', name: '41 - سوق أهراس', home: 700, office: 450, communes: ['سوق أهراس', 'سدراتة', 'المداوروش', 'تاورة', 'مشروحة', 'بئر بوحوش'] },
+      { code: '42', name: '42 - تيبازة', home: 500, office: 300, communes: ['تيبازة', 'القليعة', 'شرشال', 'بوسماعيل', 'حجوط', 'فوكة', 'الحطاطبة', 'أحمر العين', 'قوراية', 'الداموس'] },
+      { code: '43', name: '43 - ميلة', home: 650, office: 400, communes: ['ميلة', 'شلغوم العيد', 'فرجيوة', 'تاجنانت', 'وادي العثمانية', 'ترعي باينان', 'قرارم قوقة'] },
+      { code: '44', name: '44 - عين الدفلى', home: 550, office: 350, communes: ['عين الدفلى', 'خميس مليانة', 'مليانة', 'العطاف', 'العبادية', 'جندل', 'بومدفع'] },
+      { code: '45', name: '45 - النعامة', home: 850, office: 550, communes: ['النعامة', 'المشرية', 'عين الصفراء', 'عسلة', 'مغرار', 'تيوت'] },
+      { code: '46', name: '46 - عين تموشنت', home: 650, office: 450, communes: ['عين تموشنت', 'بني صاف', 'حمام بوحجر', 'العامرية', 'المالح', 'ولهاصة'] },
+      { code: '47', name: '47 - غرداية', home: 850, office: 550, communes: ['غرداية', 'متليلي', 'القرارة', 'بريان', 'ضاية بن ضحوة', 'بونورة', 'العطف'] },
+      { code: '48', name: '48 - غليزان', home: 650, office: 400, communes: ['غليزان', 'وادي ارهيو', 'مازونة', 'منداس', 'عمي موسى', 'زمورة', 'يلل'] },
+      { code: '49', name: '49 - تيميمون', home: 1100, office: 750, communes: ['تيميمون', 'شروين', 'أولاد سعيد', 'تينركوك', 'طالمين', 'أولاد عيسى'] },
+      { code: '50', name: '50 - برج باجي مختار', home: 1400, office: 950, communes: ['برج باجي مختار', 'تيمياوين'] },
+      { code: '51', name: '51 - أولاد جلال', home: 800, office: 500, communes: ['أولاد جلال', 'سيدي خالد', 'البسباس', 'الدوسن', 'الشعيبة', 'راس الميعاد'] },
+      { code: '52', name: '52 - بني عباس', home: 1050, office: 700, communes: ['بني عباس', 'كرزاز', 'أولاد خضير', 'إقلي', 'الواتة', 'تيمودي'] },
+      { code: '53', name: '53 - عين صالح', home: 1200, office: 850, communes: ['عين صالح', 'فقارة الزوى', 'عين غار'] },
+      { code: '54', name: '54 - عين قزام', home: 1400, office: 950, communes: ['عين قزام', 'تين زواتين'] },
+      { code: '55', name: '55 - تقرت', home: 800, office: 500, communes: ['تقرت', 'تماسين', 'المقارين', 'سيدي سليمان', 'الطيبات', 'بلدة أعمر'] },
+      { code: '56', name: '56 - جانت', home: 1300, office: 900, communes: ['جانت', 'برج الحواس'] },
+      { code: '57', name: '57 - المغير', home: 800, office: 500, communes: ['المغير', 'جامعة', 'سيدي خليل', 'أم الطيور', 'تندلة', 'مرارة'] },
+      { code: '58', name: '58 - المنيعة', home: 950, office: 650, communes: ['المنيعة', 'حاسي القارة', 'حاسي الفحل'] }
+    ];
+
+    // 2. Sample Product Catalog across all 8 sections
+    const products = [
+      // الشواحن
+      { id: 1, category: 'chargers', name: 'شاحن GaN السريع 65W', spec: 'منفذين Type-C + منفذ USB-A', description: 'شاحن جداري مدمج بتقنية GaN المتطورة لشحن اللابتوبات والهواتف بسرعة وأمان عالٍ دون ارتفاع ملحوظ في الحرارة.', highlights: ['توزيع ذكي للطاقة بين المنافذ', 'حماية من الجهد الزائد والتيار العالي', 'مثالي للسفر والعمل اليومي'], price: 3800, rating: 4.9, badge: 'الأكثر طلباً', icon: '⚡', color: 'from-amber-400/25 to-orange-500/20' },
+      { id: 2, category: 'chargers', name: 'شاحن Apple الأصلي 20W', spec: 'شحن سريع آمن للآيفون', description: 'يوفر شحناً سريعاً وفعالاً لهواتف iPhone والأجهزة المتوافقة مع منفذ USB-C مع الحفاظ على صحة البطارية.', highlights: ['يشحن حتى 50% في وقت قياسي', 'حجم صغير وخفيف', 'توافق واسع مع الأجهزة الحديثة'], price: 2900, rating: 4.8, badge: 'أصلي', icon: '🔌', color: 'from-blue-400/25 to-cyan-500/20' },
+      // Power Bank
+      { id: 3, category: 'powerbank', name: 'Power Bank 20,000mAh', spec: 'شحن سريع PD 22.5W بشاشة رقمية', description: 'بطارية محمولة بسعة كبيرة تكفي لعدة شحنات كاملة مع شاشة رقمية دقيقة توضح نسبة الطاقة المتبقية.', highlights: ['شحن سريع PD و QC', 'شاشة LED لنسبة الشحن', 'مناسب للرحلات الطويلة'], price: 4900, rating: 4.9, badge: 'سعة عالية', icon: '🔋', color: 'from-emerald-400/25 to-teal-500/20' },
+      { id: 4, category: 'powerbank', name: 'باور بانك MagSafe لاسلكي', spec: 'سعة 10,000mAh مغناطيسي أنيق', description: 'يثبت مغناطيسياً على ظهر الهاتف لشحن لاسلكي مريح دون أسلاك مع دعم الشحن السلكي الإضافي.', highlights: ['ثبات مغناطيسي قوي', 'تصميم نحيف مريح لليد', 'شحن لاسلكي وسلكي معاً'], price: 5400, rating: 4.7, badge: 'جديد', icon: '🧲', color: 'from-indigo-400/25 to-blue-500/20' },
+      // AirPods
+      { id: 5, category: 'airpods', name: 'AirPods Pro (الجيل الثاني)', spec: 'عزل ضوضاء نشط • صوت مكاني', description: 'تجربة صوتية غامرة مع عزل فعال للضوضاء المحيطة ووضع الشفافية لسماع محيطك بوضوح عند الحاجة.', highlights: ['عزل ضوضاء ANC ذكي', 'ميكروفونات واضحة للمكالمات', 'علبة شحن مدمجة'], price: 6500, rating: 4.9, badge: 'عرض خاص', icon: '🎧', color: 'from-sky-400/25 to-blue-600/20' },
+      { id: 6, category: 'airpods', name: 'AirPods 3 Classic', spec: 'صوت نقي ومقاومة للماء IPX4', description: 'سماعات لاسلكية خفيفة ومريحة للاستخدام اليومي مع صوت متوازن ومقاومة لرذاذ الماء والعرق.', highlights: ['راحة فائقة في الأذن', 'اقتران سريع ومستقر', 'مقاومة IPX4'], price: 4200, rating: 4.6, badge: 'متوفر', icon: '🎶', color: 'from-slate-400/25 to-blue-500/20' },
+      // Casque
+      { id: 7, category: 'casque', name: 'سماعة Casque Pro ANC', spec: 'بلوتوث 5.3 • بطارية 45 ساعة', description: 'سماعة رأس فاخرة مصممة للجلسات الطويلة، تجمع بين وسائد ناعمة جداً وعزل صوتي قوي وصوت واضح.', highlights: ['بطارية تدوم حتى 45 ساعة', 'اتصال Bluetooth 5.3 ثابت', 'إمكانية الاستخدام السلكي واللاسلكي'], price: 12500, rating: 5.0, badge: 'فاخر', icon: '🎵', color: 'from-blue-500/30 to-indigo-600/25' },
+      { id: 8, category: 'casque', name: 'Casque Gaming RGB 7.1', spec: 'ميكروفون احترافي وصوت محيطي', description: 'سماعة ألعاب تمنحك تحديداً دقيقاً لاتجاه الصوت مع إضاءة RGB أنيقة وميكروفون عازل للضوضاء.', highlights: ['صوت محيطي للألعاب', 'ميكروفون قابل للتعديل', 'إطار مريح للرأس'], price: 5800, rating: 4.8, badge: 'Gaming', icon: '🎮', color: 'from-purple-500/25 to-fuchsia-500/20' },
+      // Accessoires
+      { id: 9, category: 'accessories', name: 'كابل Type-C مضفر 2 متر', spec: 'يتحمل حتى 100W • مضاد للتشابك', description: 'كابل متين بغلاف نايلون مضفر مقاوم للانحناء والقطع، يدعم نقل البيانات والشحن السريع بأمان.', highlights: ['طول عملي 2 متر', 'مقاومة عالية للشد', 'نقل بيانات مستقر'], price: 1200, rating: 4.8, badge: 'عملي', icon: '🧵', color: 'from-cyan-400/25 to-blue-500/20' },
+      { id: 10, category: 'accessories', name: 'حامل هاتف مكتبي ألمنيوم', spec: 'قابل للتعديل 360° • تصميم ثابت', description: 'قاعدة معدنية متينة تمنحك زاوية رؤية مثالية للمكالمات، الدراسة، أو مشاهدة المحتوى على المكتب.', highlights: ['هيكل ألمنيوم مقاوم للانزلاق', 'تعديل مرن للارتفاع والزاوية', 'فتحة لمرور كابل الشحن'], price: 1900, rating: 4.7, badge: 'أنيق', icon: '📱', color: 'from-slate-400/25 to-indigo-500/20' },
+      // إلكترونيات متنوعة
+      { id: 11, category: 'misc', name: 'ساعة ذكية Smart Watch Ultra', spec: 'شاشة AMOLED • مكالمات بلوتوث', description: 'ساعة ذكية بشاشة واضحة تدعم متابعة النشاط اليومي، الإشعارات، والرد على المكالمات مباشرة من المعصم.', highlights: ['شاشة ساطعة عالية الوضوح', 'أوضاع رياضية متعددة', 'سوار مريح قابل للتبديل'], price: 6900, rating: 4.8, badge: 'ترند', icon: '⌚', color: 'from-orange-400/25 to-red-500/20' },
+      { id: 12, category: 'misc', name: 'إضاءة LED RGB للمكتب', spec: 'تحكم عبر التطبيق • 16 مليون لون', description: 'تضيف أجواء بصرية عصرية لمكتبك أو غرفتك مع تأثيرات إضاءة قابلة للتخصيص وتزامن سهل.', highlights: ['ألوان متعددة ومؤثرات ناعمة', 'تحكم سهل وسريع', 'استهلاك منخفض للطاقة'], price: 3200, rating: 4.6, badge: 'مميز', icon: '💡', color: 'from-pink-400/25 to-purple-500/20' },
+      // مكبرات الصوت
+      { id: 13, category: 'speakers', name: 'مكبر صوت JBL Bluetooth', spec: 'صوت Bass عميق • مقاوم للماء', description: 'مكبر صوت محمول يقدم جهيراً قوياً ووضوحاً عالياً في الجلسات الخارجية والمنزلية مع بطارية تدوم طويلاً.', highlights: ['Bass عميق ومتوازن', 'مقاوم للماء والرذاذ', 'سهل الحمل والتنقل'], price: 8900, rating: 4.9, badge: 'أصلي', icon: '🔊', color: 'from-blue-500/25 to-cyan-500/20' },
+      { id: 14, category: 'speakers', name: 'سبيكر محمول Mini Glass', spec: 'تصميم شفاف مضيء بصوت نقي', description: 'مكبر صوت صغير بتصميم زجاجي أنيق وإضاءة خفيفة يجمع بين الجمال البصري والصوت النقي.', highlights: ['تصميم عصري شفاف', 'حجم مدمج جداً', 'اتصال لاسلكي سريع'], price: 3400, rating: 4.7, badge: 'جديد', icon: '📻', color: 'from-teal-400/25 to-emerald-500/20' },
+      // الكاميرات
+      { id: 15, category: 'cameras', name: 'كاميرا مراقبة Wi-Fi 360°', spec: 'دقة 2K • رؤية ليلية وتتبع الحركة', description: 'كاميرا منزلية ذكية تغطي الغرفة بالكامل مع إشعارات فورية وصوت ثنائي الاتجاه عبر الهاتف.', highlights: ['تغطية بانورامية 360°', 'رؤية ليلية واضحة', 'تتبع تلقائي للحركة'], price: 5600, rating: 4.9, badge: 'ذكية', icon: '📹', color: 'from-indigo-400/25 to-violet-500/20' },
+      { id: 16, category: 'cameras', name: 'كاميرا أكشن 4K الرياضية', spec: 'مقاومة للماء مع ملحقات التثبيت', description: 'مثالية لتوثيق المغامرات والرياضات الخارجية بدقة 4K وثبات ممتاز مع حاوية حماية وملحقات متنوعة.', highlights: ['تصوير عالي الدقة 4K', 'مقاومة للماء مع الغلاف', 'مجموعة ملحقات تثبيت'], price: 11400, rating: 4.8, badge: 'احترافي', icon: '📷', color: 'from-sky-400/25 to-blue-700/25' }
+    ];
+
+    // App State
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let cart = [];
+    let toastTimer = null;
+
+    // DOM References
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const categoryFiltersEl = document.getElementById('categoryFilters');
+    const productsGridEl = document.getElementById('productsGrid');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const emptyStateEl = document.getElementById('emptyState');
+
+    const searchDesktop = document.getElementById('searchInputDesktop');
+    const searchMobile = document.getElementById('searchInputMobile');
+    const clearSearchDesktop = document.getElementById('clearSearchDesktop');
+    const clearSearchMobile = document.getElementById('clearSearchMobile');
+
+    const cartCountBadge = document.getElementById('cartCountBadge');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartTotalPriceEl = document.getElementById('cartTotalPrice');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartDrawer = document.getElementById('cartDrawer');
+
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toastMessage');
+
+    const wilayaSelect = document.getElementById('wilayaSelect');
+    const communeSelect = document.getElementById('communeSelect');
+    const homePriceLabel = document.getElementById('homePriceLabel');
+    const officePriceLabel = document.getElementById('officePriceLabel');
+    const summarySubtotal = document.getElementById('summarySubtotal');
+    const summaryDeliveryType = document.getElementById('summaryDeliveryType');
+    const summaryShipping = document.getElementById('summaryShipping');
+    const summaryGrandTotal = document.getElementById('summaryGrandTotal');
+
+    const closeCheckoutBtn = document.getElementById('closeCheckoutBtn');
+    const checkoutOverlay = document.getElementById('checkoutOverlay');
+    const checkoutModal = document.getElementById('checkoutModal');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const phoneInput = document.getElementById('phoneInput');
+    const phoneHint = document.getElementById('phoneHint');
+
+    // Currency Formatter (DZD)
+    function formatPrice(amount) {
+      const num = Number(amount) || 0;
+      return `${num.toLocaleString('en-US')} د.ج`;
+    }
+
+    function loadSavedCart() {
+      try {
+        const raw = localStorage.getItem('coretech-cart');
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .map(item => {
+            const product = products.find(p => p.id === Number(item.id));
+            if (!product) return null;
+            const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+            return {
+              id: product.id,
+              name: product.name,
+              price: Number(product.price),
+              image: product.image || getProductFallbackImage(product),
+              qty
+            };
+          })
+          .filter(Boolean);
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem('coretech-cart', JSON.stringify(cart));
+      } catch (_) {
+        // Ignore storage quota errors in restricted modes
+      }
+    }
+
+    function applyTheme(theme) {
+      htmlEl.classList.add('theme-switching');
+      if (theme === 'light') {
+        htmlEl.classList.remove('dark');
+        try { localStorage.setItem('coretech-theme', 'light'); } catch (_) {}
+      } else {
+        htmlEl.classList.add('dark');
+        try { localStorage.setItem('coretech-theme', 'dark'); } catch (_) {}
+      }
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          htmlEl.classList.remove('theme-switching');
+        }, 40);
+      });
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // Load saved theme preference
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('coretech-theme'); } catch (_) {}
+    if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+    }
+
+    // Render Category Pills
+    function renderCategories() {
+      categoryFiltersEl.innerHTML = categories.map(cat => {
+        const isActive = cat.id === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="filterByCategory('${cat.id}')"
+            class="flex items-center gap-2.5 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-2xl text-sm font-bold border transition-all duration-300 ${
+              isActive
+                ? 'cat-pill-active scale-[1.03]'
+                : 'liquid-glass hover:scale-105 opacity-85 hover:opacity-100'
+            }"
+          >
+            ${getCategory3DIcon(cat.id)}
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(catId) {
+      activeCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'all';
+      searchQuery = '';
+      if (searchDesktop) searchDesktop.value = '';
+      if (searchMobile) searchMobile.value = '';
+      syncClearButtons();
+      renderCategories();
+      renderProducts();
+    }
+
+    function syncClearButtons() {
+      const hasQuery = Boolean(searchQuery && searchQuery.trim().length > 0);
+      if (clearSearchDesktop) clearSearchDesktop.classList.toggle('hidden', !hasQuery);
+      if (clearSearchMobile) clearSearchMobile.classList.toggle('hidden', !hasQuery);
+    }
+
+    function handleSearchInput(value, sourceInput) {
+      searchQuery = value || '';
+      if (sourceInput === searchDesktop && searchMobile && searchMobile.value !== searchQuery) {
+        searchMobile.value = searchQuery;
+      } else if (sourceInput === searchMobile && searchDesktop && searchDesktop.value !== searchQuery) {
+        searchDesktop.value = searchQuery;
+      }
+      syncClearButtons();
+      renderProducts();
+    }
+
+    if (searchDesktop) {
+      searchDesktop.addEventListener('input', (e) => handleSearchInput(e.target.value, searchDesktop));
+      searchDesktop.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          resetFilters();
+        }
+      });
+    }
+
+    if (searchMobile) {
+      searchMobile.addEventListener('input', (e) => handleSearchInput(e.target.value, searchMobile));
+      searchMobile.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          resetFilters();
+        }
+      });
+    }
+
+    if (clearSearchDesktop) {
+      clearSearchDesktop.addEventListener('click', () => {
+        resetFilters();
+        if (searchDesktop) searchDesktop.focus();
+      });
+    }
+
+    if (clearSearchMobile) {
+      clearSearchMobile.addEventListener('click', () => {
+        resetFilters();
+        if (searchMobile) searchMobile.focus();
+      });
+    }
+
+    // Render Products Grid
+    function normalizeText(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '') // remove Arabic diacritics
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .trim();
+    }
+
+    function getProductFallbackImage(product) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#0f296b"/><text x="400" y="340" font-size="200" text-anchor="middle">' + (product.icon || '⚡') + '</text></svg>';
+      return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
+
+    function renderProducts() {
+      const normalizedQuery = normalizeText(searchQuery);
+      const queryTokens = normalizedQuery ? normalizedQuery.split(/\s+/) : [];
+
+      const filtered = products.filter(p => {
+        const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+        if (!matchesCat) return false;
+        if (queryTokens.length === 0) return true;
+
+        const catObj = categories.find(c => c.id === p.category);
+        const searchableText = normalizeText([
+          p.name,
+          p.spec,
+          p.description,
+          Array.isArray(p.highlights) ? p.highlights.join(' ') : '',
+          catObj ? catObj.name : '',
+          p.category
+        ].join(' '));
+
+        return queryTokens.every(token => searchableText.includes(token));
+      });
+
+      resultsCountEl.textContent = `عرض ${filtered.length} منتج`;
+
+      if (filtered.length === 0) {
+        productsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      const catMap = Object.fromEntries(categories.map(c => [c.id, c.name]));
+
+      productsGridEl.innerHTML = filtered.map(p => `
+        <article
+          onclick="openProductModal(${p.id})"
+          class="product-card liquid-glass rounded-3xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group border border-white/20"
+        >
+          <div>
+            <div class="h-40 sm:h-44 rounded-2xl bg-gradient-to-br ${p.color} border border-white/20 flex items-center justify-center mb-4 relative overflow-hidden">
+              <img
+                src="${p.image || getProductFallbackImage(p)}"
+                alt="${p.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${getProductFallbackImage(p)}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="text-[11px] font-bold text-blue-500 dark:text-blue-300 mb-1">${catMap[p.category] || ''}</div>
+            <h3 class="text-base sm:text-lg font-extrabold leading-snug">${p.name}</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2">${p.spec}</p>
+          </div>
+
+          <div class="flex items-center justify-between mt-5 pt-3.5 border-t border-white/15">
+            <span class="text-lg font-black text-blue-600 dark:text-blue-400">${formatPrice(p.price)}</span>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); addToCartById(${p.id});"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md active:scale-95 transition"
+            >
+              + أضف للسلة
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Toast Helper
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }, 2400);
+    }
+
+    // Cart State & Logic
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+    }
+
+    function addToCartById(id, quantity = 1) {
+      const numId = Number(id);
+      const qtyToAdd = Math.max(1, Number(quantity) || 1);
+      const product = products.find(p => p.id === numId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === numId);
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: Number(product.price),
+          image: product.image || getProductFallbackImage(product),
+          qty: qtyToAdd
+        });
+      }
+
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" (${qtyToAdd}) إلى السلة`);
+    }
+
+    function updateCartQty(id, delta) {
+      const numId = Number(id);
+      const item = cart.find(i => i.id === numId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== numId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      const numId = Number(id);
+      cart = cart.filter(i => i.id !== numId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountBadge.textContent = totalCount;
+      saveCart();
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-14 opacity-70">
+            <div class="text-5xl mb-3">🛍️</div>
+            <p class="font-bold">سلة المشتريات فارغة</p>
+            <p class="text-xs mt-1">أضف منتجاتك المفضلة للبدء.</p>
+          </div>
+        `;
+      } else {
+        cartItemsContainer.innerHTML = cart.map(item => {
+          const product = products.find(p => p.id === Number(item.id));
+          const imgSrc = item.image || (product ? (product.image || getProductFallbackImage(product)) : 'https://placehold.co/200x200/0f296b/e0f2fe?text=CoreTech');
+          const fallbackSrc = product ? getProductFallbackImage(product) : 'https://placehold.co/200x200/0f296b/e0f2fe?text=CoreTech';
+          return `
+          <div class="liquid-glass rounded-2xl p-3.5 flex items-center justify-between gap-3 border border-white/20">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-14 h-14 rounded-xl bg-blue-500/15 border border-white/20 overflow-hidden shrink-0">
+                <img
+                  src="${imgSrc}"
+                  alt="${item.name}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${fallbackSrc}';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold truncate">${item.name}</div>
+                <div class="text-xs text-blue-500 dark:text-blue-300 font-bold">${formatPrice(item.price * item.qty)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg liquid-glass font-black">-</button>
+              <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+              <button type="button" onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg liquid-glass font-black">+</button>
+              <button type="button" onclick="removeFromCart(${item.id})" class="w-7 h-7 rounded-lg text-red-400 hover:bg-red-500/20 font-bold">✕</button>
+            </div>
+          </div>
+        `;
+        }).join('');
+      }
+
+      cartTotalPriceEl.textContent = formatPrice(getCartSubtotal());
+      updateCheckoutSummary();
+    }
+
+    function openCart() {
+      syncBodyScrollLock();
+      cartOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartOverlay.classList.remove('opacity-0');
+        cartDrawer.classList.remove('-translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      cartOverlay.classList.add('opacity-0');
+      cartDrawer.classList.add('-translate-x-full');
+      setTimeout(() => {
+        cartOverlay.classList.add('hidden');
+        syncBodyScrollLock();
+      }, 320);
+    }
+
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Product Details Modal Logic
+    const productOverlay = document.getElementById('productOverlay');
+    const productModal = document.getElementById('productModal');
+    const closeProductBtn = document.getElementById('closeProductBtn');
+    const modalQtyMinus = document.getElementById('modalQtyMinus');
+    const modalQtyPlus = document.getElementById('modalQtyPlus');
+    const modalQtyValue = document.getElementById('modalQtyValue');
+    const modalProductPrice = document.getElementById('modalProductPrice');
+    const modalProductPriceLabel = document.getElementById('modalProductPriceLabel');
+    const modalAddToCartBtn = document.getElementById('modalAddToCartBtn');
+
+    let currentModalProduct = null;
+    let currentModalQty = 1;
+
+    function updateModalPrice() {
+      if (!currentModalProduct) return;
+      modalQtyValue.textContent = currentModalQty;
+      modalProductPriceLabel.textContent = `السعر (${currentModalQty} ${currentModalQty === 1 ? 'قطعة' : 'قطع'})`;
+      modalProductPrice.textContent = formatPrice(currentModalProduct.price * currentModalQty);
+    }
+
+    function openProductModal(id) {
+      const product = products.find(p => p.id === Number(id));
+      if (!product) return;
+
+      currentModalProduct = product;
+      currentModalQty = 1;
+
+      const catObj = categories.find(c => c.id === product.category);
+      document.getElementById('modalProductCategory').textContent = catObj ? catObj.name : 'منتج';
+      document.getElementById('modalProductName').textContent = product.name;
+      document.getElementById('modalProductSpec').textContent = product.spec;
+      document.getElementById('modalProductDescription').textContent = product.description || product.spec;
+      document.getElementById('modalProductHighlights').innerHTML = (product.highlights || [])
+        .map(h => `<li class="flex items-center gap-1.5"><span class="text-emerald-400">•</span><span>${h}</span></li>`)
+        .join('');
+
+      const visual = document.getElementById('modalProductVisual');
+      visual.className = `sm:col-span-5 h-56 rounded-3xl border border-white/25 flex items-center justify-center shadow-xl bg-gradient-to-br ${product.color} overflow-hidden`;
+      visual.innerHTML = `
+        <img
+          src="${product.image || getProductFallbackImage(product)}"
+          alt="${product.name}"
+          onerror="this.onerror=null;this.src='${getProductFallbackImage(product)}';"
+          class="w-full h-full object-cover"
+        />
+      `;
+
+      updateModalPrice();
+
+      syncBodyScrollLock();
+      productOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        productOverlay.classList.remove('opacity-0');
+        productModal.classList.remove('scale-95');
+      });
+    }
+
+    function closeProductModal() {
+      productOverlay.classList.add('opacity-0');
+      productModal.classList.add('scale-95');
+      setTimeout(() => {
+        productOverlay.classList.add('hidden');
+        syncBodyScrollLock();
+      }, 280);
+    }
+
+    modalQtyMinus.addEventListener('click', () => {
+      if (currentModalQty > 1) {
+        currentModalQty -= 1;
+        updateModalPrice();
+      }
+    });
+
+    modalQtyPlus.addEventListener('click', () => {
+      currentModalQty += 1;
+      updateModalPrice();
+    });
+
+    modalAddToCartBtn.addEventListener('click', () => {
+      if (!currentModalProduct) return;
+      addToCartById(currentModalProduct.id, currentModalQty);
+      closeProductModal();
+    });
+
+    closeProductBtn.addEventListener('click', closeProductModal);
+    productOverlay.addEventListener('click', (e) => {
+      if (e.target === productOverlay) closeProductModal();
+    });
+
+    // Checkout & Wilayas Logic
+    function populateWilayas() {
+      wilayaSelect.innerHTML = wilayas.map(w => `<option value="${w.code}">${w.name}</option>`).join('');
+      wilayaSelect.value = '16';
+      updateCommunesList();
+    }
+
+    function updateCommunesList() {
+      const selected = wilayas.find(w => w.code === wilayaSelect.value) || wilayas[0];
+      communeSelect.innerHTML = selected.communes.map(c => `<option value="${c}">${c}</option>`).join('');
+      homePriceLabel.textContent = formatPrice(selected.home);
+      officePriceLabel.textContent = formatPrice(selected.office);
+      updateCheckoutSummary();
+    }
+
+    function getSelectedDeliveryType() {
+      const checked = document.querySelector('input[name="deliveryType"]:checked');
+      return checked ? checked.value : 'home';
+    }
+
+    function updateCheckoutSummary() {
+      const selected = wilayas.find(w => w.code === wilayaSelect.value) || wilayas[0];
+      const deliveryType = getSelectedDeliveryType();
+      const shipping = deliveryType === 'office' ? selected.office : selected.home;
+      const subtotal = getCartSubtotal();
+
+      summarySubtotal.textContent = formatPrice(subtotal);
+      summaryDeliveryType.textContent = deliveryType === 'office' ? 'للمكتب' : 'للمنزل';
+      summaryShipping.textContent = formatPrice(shipping);
+      summaryGrandTotal.textContent = formatPrice(subtotal + shipping);
+    }
+
+    function openCheckout() {
+      if (cart.length === 0) {
+        showToast('السلة فارغة، أضف منتجاً أولاً');
+        return;
+      }
+      closeCart();
+      updateCheckoutSummary();
+      syncBodyScrollLock();
+      checkoutOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        checkoutOverlay.classList.remove('opacity-0');
+        checkoutModal.classList.remove('scale-95');
+      });
+    }
+
+    function closeCheckout() {
+      checkoutOverlay.classList.add('opacity-0');
+      checkoutModal.classList.add('scale-95');
+      setTimeout(() => {
+        checkoutOverlay.classList.add('hidden');
+        syncBodyScrollLock();
+      }, 280);
+    }
+
+    function syncBodyScrollLock() {
+      const isCartOpen = !cartOverlay.classList.contains('hidden');
+      const isProductOpen = !productOverlay.classList.contains('hidden');
+      const isCheckoutOpen = !checkoutOverlay.classList.contains('hidden');
+      document.body.style.overflow = (isCartOpen || isProductOpen || isCheckoutOpen) ? 'hidden' : '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!checkoutOverlay.classList.contains('hidden')) {
+        closeCheckout();
+      } else if (!productOverlay.classList.contains('hidden')) {
+        closeProductModal();
+      } else if (!cartOverlay.classList.contains('hidden')) {
+        closeCart();
+      }
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+    closeCheckoutBtn.addEventListener('click', closeCheckout);
+    checkoutOverlay.addEventListener('click', (e) => {
+      if (e.target === checkoutOverlay) closeCheckout();
+    });
+
+    wilayaSelect.addEventListener('change', updateCommunesList);
+    document.querySelectorAll('input[name="deliveryType"]').forEach(radio => {
+      radio.addEventListener('change', updateCheckoutSummary);
+    });
+
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+      const valid = /^0[567][0-9]{8}$/.test(phoneInput.value);
+      phoneHint.textContent = valid ? 'رقم هاتف صحيح ✓' : '10 أرقام تبدأ بـ 05 أو 06 أو 07';
+      phoneHint.className = `block text-[10px] mt-1 ${valid ? 'text-emerald-400 font-bold' : 'opacity-65'}`;
+    });
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = phoneInput.value.trim();
+      if (!/^0[567][0-9]{8}$/.test(phone)) {
+        showToast('يرجى إدخال رقم هاتف جزائري صحيح');
+        phoneInput.focus();
+        return;
+      }
+
+      const fullName = `${document.getElementById('firstName').value.trim()} ${document.getElementById('lastName').value.trim()}`;
+      setTimeout(() => showThanks(fullName), 320);
+
+      cart = [];
+      updateCartUI();
+      checkoutForm.reset();
+      populateWilayas();
+      closeCheckout();
+    });
+
+    // Boot App
+    cart = loadSavedCart();
+    renderCategories();
+    renderProducts();
+    populateWilayas();
+    updateCartUI();
+    syncClearButtons();
+  </script>
+   <script>
+    // إرسال الطلب إلى تلغرام قبل إظهار شاشة الشكر
+    (() => {
+      let sent = false, busy = false;
+      const val = id => document.getElementById(id).value.trim();
+
+      document.addEventListener('submit', async (e) => {
+        if (e.target !== checkoutForm) return;
+        if (sent) { sent = false; return; }           // نجح الإرسال: أكمل الكود الأصلي
+        if (!/^0[567][0-9]{8}$/.test(val('phoneInput'))) return; // الكود الأصلي يعرض التنبيه
+
+        e.preventDefault();
+        e.stopPropagation();
+        if (busy) return;
+        busy = true;
+
+        const btn = checkoutForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'جارٍ الإرسال...';
+
+        const wilaya = wilayas.find(w => w.code === wilayaSelect.value) || wilayas[0];
+        const delivery = getSelectedDeliveryType();
+
+        try {
+          const res = await fetch('/api/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: val('firstName') + ' ' + val('lastName'),
+              phone: val('phoneInput'),
+              wilaya: wilaya.name,
+              commune: communeSelect.value,
+              address: val('addressInput'),
+              delivery,
+              shipping: delivery === 'office' ? wilaya.office : wilaya.home,
+              items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price }))
+            })
+          });
+          if (!res.ok) throw new Error('send failed');
+          sent = true;
+          checkoutForm.requestSubmit();
+        } catch (_) {
+          showToast('تعذر إرسال الطلب، حاول مرة أخرى');
+        } finally {
+          busy = false;
+          btn.disabled = false;
+          btn.textContent = 'تأكيد وإرسال الطلب';
+        }
+      }, true);
+    })();
+  </script>
+  
+</body>
+</html>
