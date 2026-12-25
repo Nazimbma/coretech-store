@@ -10,8 +10,17 @@
     const label = n === null ? 'التوفر عند الطلب' : n === 0 ? 'نفد المخزون' : n <= 3 ? 'كمية محدودة' : 'متوفر';
     return '<span class="stock-label ' + (n === null ? '' : n ? 'available' : 'unavailable') + '">' + label + '</span>';
   };
-  const dots = p => variants(p).length ? '<div class="preview-swatches" aria-label="الألوان">' +
-    variants(p).map(v => '<span class="preview-dot" title="' + esc(v.name) + '" style="background:' + esc(v.hex) + ';opacity:' + (v.stock ? 1 : .35) + '"></span>').join('') + '</div>' : '';
+  const swatch = v => {
+    const hex = /^#[0-9a-f]{6}$/i.test(v.hex) ? v.hex : '#64748b';
+    const rgb = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
+    const ink = rgb[0]*.299 + rgb[1]*.587 + rgb[2]*.114 > 145 ? '#102033' : '#ffffff';
+    return '<span class="preview-dot' + (v.stock ? '' : ' is-unavailable') +
+      '" aria-hidden="true" style="--swatch:' + hex + ';--ink:' + ink + '"></span>';
+  };
+  const dots = p => variants(p).length ? '<div class="preview-swatches" aria-label="الألوان: ' +
+    esc(variants(p).map(v => v.name + (v.stock ? '' : ' نفد')).join('، ')) + '">' +
+    '<span class="swatch-caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2.5 2.5 0 0 0 1.5-4.5 1.5 1.5 0 0 1 1-2.5H18a3 3 0 0 0 3-3c0-4.5-4.1-8-9-8z"/><circle cx="8" cy="9" r="1"/><circle cx="13" cy="7" r="1"/><circle cx="17" cy="10" r="1"/></svg>الألوان</span>' +
+    variants(p).map(v => '<span title="' + esc(v.name + (v.stock ? '' : ' · نفد')) + '">' + swatch(v) + '</span>').join('') + '</div>' : '';
   const image = p => esc(p.image || getProductFallbackImage(p));
   const findVariant = (p, name) => variants(p).find(v => v.name === name);
   let selected = '', inlineOrder = false;
@@ -71,7 +80,7 @@
       variants(p).forEach(v => {
         const b = document.createElement('button');
         b.type='button'; b.disabled=!v.stock; b.setAttribute('aria-pressed', String(v.name === selected));
-        b.innerHTML='<span class="preview-dot" style="background:' + esc(v.hex) + '"></span>' + esc(v.name) + (v.stock ? '' : ' · نفد');
+        b.innerHTML=swatch(v) + '<span>' + esc(v.name) + (v.stock ? '' : ' · نفد') + '</span>';
         b.onclick=() => {
           selected=v.name;
           [...options.children].forEach(el => el.setAttribute('aria-pressed', String(el === b)));
