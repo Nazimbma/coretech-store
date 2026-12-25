@@ -1977,6 +1977,57 @@
     populateWilayas();
     updateCartUI();
     syncClearButtons();
-  </script>
+   <script>
+    // إرسال الطلب إلى تلغرام قبل إظهار شاشة الشكر
+    (() => {
+      let sent = false, busy = false;
+      const val = id => document.getElementById(id).value.trim();
+
+      document.addEventListener('submit', async (e) => {
+        if (e.target !== checkoutForm) return;
+        if (sent) { sent = false; return; }           // نجح الإرسال: أكمل الكود الأصلي
+        if (!/^0[567][0-9]{8}$/.test(val('phoneInput'))) return; // الكود الأصلي يعرض التنبيه
+
+        e.preventDefault();
+        e.stopPropagation();
+        if (busy) return;
+        busy = true;
+
+        const btn = checkoutForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'جارٍ الإرسال...';
+
+        const wilaya = wilayas.find(w => w.code === wilayaSelect.value) || wilayas[0];
+        const delivery = getSelectedDeliveryType();
+
+        try {
+          const res = await fetch('/api/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: val('firstName') + ' ' + val('lastName'),
+              phone: val('phoneInput'),
+              wilaya: wilaya.name,
+              commune: communeSelect.value,
+              address: val('addressInput'),
+              delivery,
+              shipping: delivery === 'office' ? wilaya.office : wilaya.home,
+              items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price }))
+            })
+          });
+          if (!res.ok) throw new Error('send failed');
+          sent = true;
+          checkoutForm.requestSubmit();
+        } catch (_) {
+          showToast('تعذر إرسال الطلب، حاول مرة أخرى');
+        } finally {
+          busy = false;
+          btn.disabled = false;
+          btn.textContent = 'تأكيد وإرسال الطلب';
+        }
+      }, true);
+    })();
+  </script> </script>
+  
 </body>
 </html>
