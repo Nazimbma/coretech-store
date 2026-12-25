@@ -13,6 +13,7 @@ label{display:block;margin-top:12px;font-weight:650}input,select,textarea,button
 </style>
 </head>
 <body>
+<div style="padding:8px;text-align:center;background:#39254e;color:#eadcff">إدارة النسخة التجريبية · التغييرات هنا تخص المعاينة</div>
 <header><div><h1>إدارة منتجات Core Tech</h1><small>إضافة المنتجات وتحديث المتجر</small></div><div class="actions"><a href="/">العودة للمتجر</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
 <main>
 <div id="notice" class="status" role="status" hidden></div>
@@ -32,6 +33,10 @@ label{display:block;margin-top:12px;font-weight:650}input,select,textarea,button
 <label for="description">وصف المنتج</label><textarea id="description" rows="3" maxlength="1000"></textarea>
 <label for="highlights">المميزات، كل ميزة في سطر</label><textarea id="highlights" rows="3" maxlength="970"></textarea>
 <label for="badge">شارة المنتج (اختياري)</label><input id="badge" maxlength="40" placeholder="جديد">
+<fieldset style="border:1px solid #405477;border-radius:12px;margin:16px 0;padding:12px">
+<legend>الألوان المتوفرة</legend><small>أضف كل لون مع كميته. الكمية صفر تعني نفاد اللون. اتركها فارغة إذا لم تحدد المخزون.</small>
+<div id="variants"></div><button type="button" id="addVariant" style="margin-top:10px">+ إضافة لون</button>
+</fieldset>
 <label for="image">صورة المنتج</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp">
 <small>JPG أو PNG أو WebP، حتى 2 ميغابايت.</small><img id="preview" class="preview" alt="معاينة الصورة" hidden>
 <div class="actions"><button type="submit" class="primary" id="save">حفظ المنتج</button><button type="button" id="cancel" hidden>إلغاء التعديل</button></div>

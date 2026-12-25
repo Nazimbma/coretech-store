@@ -1,6 +1,28 @@
 const $ = id => document.getElementById(id);
 const categories = {chargers:'الشواحن',powerbank:'البطاريات المحمولة',airpods:'AirPods',casque:'سماعات الرأس',accessories:'الإكسسوارات',misc:'متنوعة',speakers:'مكبرات الصوت',cameras:'الكاميرات'};
 let products = [], revision = '', editing = null, imageData = '', imageLoading = false;
+function addVariant(value = {}) {
+  if ($('variants').children.length >= 12) return;
+  const row = document.createElement('div');
+  row.style.cssText='display:grid;grid-template-columns:1fr 52px 85px auto;gap:6px;align-items:end;margin:8px 0';
+  const field = (label, type, initial) => {
+    const wrap=document.createElement('label'); wrap.style.cssText='margin:0;font-size:12px'; wrap.textContent=label;
+    const input=document.createElement('input'); input.type=type; input.value=initial; input.required=true;
+    wrap.append(input); row.append(wrap); return input;
+  };
+  const name=field('اسم اللون','text',value.name || ''); name.maxLength=40;
+  const hex=field('اللون','color',value.hex || '#64748b'); hex.style.padding='3px';
+  const stock=field('الكمية','number',value.stock ?? 0); stock.min='0'; stock.max='9999'; stock.step='1';
+  const remove=document.createElement('button'); remove.type='button'; remove.textContent='حذف'; remove.onclick=()=>row.remove(); row.append(remove);
+  $('variants').append(row);
+}
+$('addVariant').onclick=()=>addVariant();
+function readVariants() {
+  return Array.from($('variants').children, row => {
+    const inputs=row.querySelectorAll('input');
+    return {name:inputs[0].value.trim(),hex:inputs[1].value,stock:Number(inputs[2].value)};
+  });
+}
 for (const [value, label] of Object.entries(categories)) {
   const option = document.createElement('option'); option.value = value; option.textContent = label; $('category').append(option);
 }
@@ -20,12 +42,14 @@ async function api(body) {
 function resetEditor() {
   editing = null; imageData = ''; imageLoading = false;
   $('productForm').reset(); $('preview').hidden = true; $('preview').removeAttribute('src');
+  $('variants').replaceChildren();
   $('editorTitle').textContent = 'إضافة منتج'; $('save').textContent = 'حفظ المنتج'; $('cancel').hidden = true;
 }
 function editProduct(p) {
   resetEditor(); editing = p.id;
   for (const key of ['name','price','category','spec','description','badge']) $(key).value = p[key] || '';
   $('highlights').value = (p.highlights || []).join('\n');
+  (p.variants || []).forEach(addVariant);
   if (p.image) { $('preview').src = p.image; $('preview').hidden = false; }
   $('editorTitle').textContent = 'تعديل المنتج'; $('save').textContent = 'حفظ التعديلات'; $('cancel').hidden = false;
   $('editor').scrollIntoView({behavior:'smooth', block:'start'}); $('name').focus();
@@ -87,7 +111,7 @@ $('productForm').onsubmit=async e=>{
   e.preventDefault(); if(imageLoading) return;
   const product={id:editing,name:$('name').value.trim(),price:Number($('price').value),category:$('category').value,
     spec:$('spec').value.trim(),description:$('description').value.trim(),badge:$('badge').value.trim(),
-    highlights:$('highlights').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8)};
+    highlights:$('highlights').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8),variants:readVariants()};
   $('save').disabled=true; notice('');
   try {
     const data=await api({action:'save',revision,product,image:imageData});

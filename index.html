@@ -595,6 +595,7 @@
     }
     .product-action-icon svg { width: 1.15rem; height: 1.15rem; }
   </style>
+  <link rel="stylesheet" href="/preview.css">
 </head>
 <body class="font-cairo antialiased selection:bg-blue-500 selection:text-white">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -1245,7 +1246,7 @@
     <div id="tyCard">
       <div class="tyBadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tyCheck" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2 id="tyTitle"></h2>
-      <p>نقدّر ثقتك بنا. سنتصل بك قريباً لتأكيد طلبك.</p>
+      <p>تم اختبار الطلب بنجاح في النسخة التجريبية. لم يُرسل طلب حقيقي.</p>
       <ul id="tySteps"><li><span><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span>استلام الطلب</li><li><span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>مكالمة التأكيد</li><li><span><svg viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>التوصيل</li></ul>
       <div id="tyStars" aria-label="قيّم تجربتك"></div>
       <p id="tyNote" aria-live="polite">كيف كانت تجربة الطلب؟ اضغط على النجوم</p>
@@ -2128,6 +2129,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+              preview: true,
               name: val('firstName') + ' ' + val('lastName'),
               phone: val('phoneInput'),
               wilaya: wilaya.name,
@@ -2135,7 +2137,7 @@
               address: val('addressInput'),
               delivery,
               shipping: delivery === 'office' ? wilaya.office : wilaya.home,
-              items: getCheckoutItems().map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price }))
+              items: getCheckoutItems().map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, variant: i.variant || '' }))
             })
           });
           if (!res.ok) throw new Error('send failed');
@@ -2155,6 +2157,7 @@
     })();
   </script>
   
+  <script src="/preview.js"></script>
 </body>
 </html>
 
