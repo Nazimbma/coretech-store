@@ -1978,7 +1978,7 @@
     updateCartUI();
     syncClearButtons();
   </script>
-  <script>
+ <script>
 document.addEventListener('DOMContentLoaded', function () {
   const form =
     document.getElementById('checkoutForm') ||
@@ -1991,41 +1991,54 @@ document.addEventListener('DOMContentLoaded', function () {
     e.preventDefault();
 
     const phone = '213783335792';
+    const fields = [];
 
-    const name =
-      (document.getElementById('customerName')?.value ||
-        form.querySelector('[name="name"]')?.value ||
-        '').trim();
+    // 1. جمع كل الحقول الموجودة داخل النموذج
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button') return;
+      const val = (el.value || '').trim();
+      if (!val) return;
+      const label =
+        el.labels?.[0]?.textContent?.trim() ||
+        el.getAttribute('placeholder') ||
+        el.name ||
+        el.id ||
+        'حقل';
+      fields.push(`${label}: ${val}`);
+    });
 
-    const customerPhone =
-      (document.getElementById('customerPhone')?.value ||
-        form.querySelector('[name="phone"]')?.value ||
-        '').trim();
+    // 2. محاولة قراءة السلة من المتغير العام أو localStorage
+    let cartText = '';
+    let rawCart = window.cart;
+    if (!Array.isArray(rawCart) || rawCart.length === 0) {
+      for (const key of Object.keys(localStorage)) {
+        if (key.toLowerCase().includes('cart')) {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(key));
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              rawCart = parsed;
+              break;
+            }
+          } catch (_) {}
+        }
+      }
+    }
 
-    const wilaya =
-      (document.getElementById('wilaya')?.value ||
-        form.querySelector('[name="wilaya"]')?.value ||
-        '').trim();
-
-    const notes =
-      (document.getElementById('notes')?.value ||
-        form.querySelector('[name="notes"]')?.value ||
-        '').trim();
-
-    let cartItemsText = '';
-    if (Array.isArray(window.cart) && window.cart.length > 0) {
-      cartItemsText = window.cart
-        .map(item => `- ${item.name || item.title || 'منتج'} x${item.qty || item.quantity || 1}`)
+    if (Array.isArray(rawCart) && rawCart.length > 0) {
+      cartText = rawCart
+        .map(item => {
+          const title = item.name || item.title || item.label || 'منتج';
+          const qty = item.qty || item.quantity || 1;
+          const price = item.price ? ` (${item.price})` : '';
+          return `- ${title} x${qty}${price}`;
+        })
         .join('\n');
     }
 
     const lines = [
       'طلب جديد - CoreTech',
-      name ? `الاسم: ${name}` : '',
-      customerPhone ? `الهاتف: ${customerPhone}` : '',
-      wilaya ? `الولاية: ${wilaya}` : '',
-      cartItemsText ? `المنتجات:\n${cartItemsText}` : '',
-      notes ? `ملاحظات: ${notes}` : ''
+      ...fields,
+      cartText ? `السلة:\n${cartText}` : ''
     ].filter(Boolean);
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
