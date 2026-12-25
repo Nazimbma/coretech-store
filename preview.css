@@ -174,3 +174,82 @@ html:not(.dark) .preview-dot { border-color: #536b8980; }
 @media (prefers-reduced-motion: reduce) {
   #productModal::before, #productModal::after { animation: none; }
 }
+
+/* Light theme surfaces and controls */
+html:not(.dark) {
+  color-scheme: light;
+  --bg-solid: #edf3fa;
+  --bg-gradient: radial-gradient(ellipse at 15% 0%, #ffffff 0%, #edf3fa 52%, #dce7f4 100%);
+  --text-primary: #14243b;
+  --text-secondary: #415570;
+  --glass-bg: #f5f8fd;
+  --glass-bg-strong: #ffffff;
+  --glass-border: #c5d3e4;
+  --glass-shadow: 0 8px 24px #243e6012;
+  --card-hover-shadow: 0 14px 30px #243e6025;
+  --pill-active-bg: linear-gradient(135deg, #2057a4, #173e79);
+  --pill-active-text: #ffffff;
+}
+html:not(.dark) body { color: #14243b; }
+html:not(.dark) .ambient-orb { opacity: .18; }
+html:not(.dark) header, html:not(.dark) .preview-mobile-nav {
+  background: #f8fbff;
+  border-color: #c5d3e4;
+  color: #14243b;
+}
+html:not(.dark) header input {
+  background: #ffffff !important;
+  border-color: #a9bdd5 !important;
+  color: #14243b !important;
+}
+html:not(.dark) header input::placeholder { color: #526782; opacity: 1; }
+html:not(.dark) .preview-notice { background: #e3edf9; color: #234572; border-color: #b9cce3; }
+html:not(.dark) .preview-card .preview-photo, html:not(.dark) .detail-photo {
+  background: #e0e9f4;
+  border-color: #b8cbe0;
+}
+html:not(.dark) .preview-card .preview-category,
+html:not(.dark) .stock-label, html:not(.dark) .swatch-caption,
+html:not(.dark) .preview-mobile-nav button { color: #405571; }
+html:not(.dark) .preview-card h3, html:not(.dark) .preview-price { color: #14243b; }
+html:not(.dark) .stock-label.available::before { background: #087443; }
+html:not(.dark) .stock-label.unavailable::before { background: #a65a09; }
+html:not(.dark) .preview-actions .order-action, html:not(.dark) .detail-action.order-action {
+  background: linear-gradient(135deg, #2057a4, #173e79);
+  border-color: #174582;
+  color: #ffffff;
+}
+html:not(.dark) .preview-actions .cart-action, html:not(.dark) .detail-action.cart-action {
+  background: #e8f0fb;
+  border-color: #9eb7d6;
+  color: #174681;
+}
+html:not(.dark) .cat-pill-active { box-shadow: 0 5px 14px #2057a433; border-color: #174582 !important; }
+html:not(.dark) #productOverlay { background: #dce7f4 !important; }
+html:not(.dark) #productModal { background: #f2f6fc !important; color: #14243b; }
+html:not(.dark) #productModal::before { opacity: .055; }
+html:not(.dark) #productModal::after { opacity: .025; }
+html:not(.dark) .detail-header { background: #f2f6fcf5; border-color: #becde0; }
+html:not(.dark) .detail-header button { color: #174681; border-color: #9eb7d6; background: #ffffff; }
+html:not(.dark) .detail-panel { background: #ffffff; border-color: #c5d3e4; }
+html:not(.dark) .variant-options button { color: #203753; border-color: #aebfd4; background: #f5f8fd; }
+html:not(.dark) .variant-options button[aria-pressed="true"] { background: #e1edfd; border-color: #3267ac; }
+html:not(.dark) .variant-options button[aria-pressed="true"] .preview-dot { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #3267ac; }
+html:not(.dark) #checkoutModal, html:not(.dark) #detailCheckoutSlot #checkoutModal {
+  background: #ffffff !important;
+  color: #14243b;
+  border-color: #c5d3e4 !important;
+  box-shadow: 0 10px 28px #243e601a;
+}
+html:not(.dark) #checkoutModal label, html:not(.dark) #checkoutModal h3,
+html:not(.dark) #checkoutModal strong { color: #14243b; }
+html:not(.dark) #checkoutModal .opacity-75, html:not(.dark) #checkoutModal .opacity-65,
+html:not(.dark) #checkoutModal .opacity-90 { color: #415570; }
+html:not(.dark) #checkoutModal input:not([type="radio"]), html:not(.dark) #checkoutModal select,
+html:not(.dark) #checkoutModal textarea { background: #f5f8fd !important; color: #14243b !important; border-color: #a9bdd5 !important; }
+html:not(.dark) #checkoutModal input::placeholder, html:not(.dark) #checkoutModal textarea::placeholder { color: #526782; }
+html:not(.dark) #checkoutModal .liquid-glass { background: #f1f6fd !important; border-color: #bdcde0 !important; }
+html:not(.dark) #checkoutModal label:has(input:checked) > .liquid-glass { background: #e1edfd !important; border-color: #3267ac !important; }
+html:not(.dark) #checkoutModal #summaryGrandTotal, html:not(.dark) #checkoutModal #officePriceLabel { color: #174681 !important; }
+html:not(.dark) #checkoutModal button[type="submit"] { background: linear-gradient(135deg, #2057a4, #173e79) !important; border-color: #174582; }
+html:not(.dark) :is(button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #2864b5; outline-offset: 3px; }
