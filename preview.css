@@ -253,3 +253,29 @@ html:not(.dark) #checkoutModal label:has(input:checked) > .liquid-glass { backgr
 html:not(.dark) #checkoutModal #summaryGrandTotal, html:not(.dark) #checkoutModal #officePriceLabel { color: #174681 !important; }
 html:not(.dark) #checkoutModal button[type="submit"] { background: linear-gradient(135deg, #2057a4, #173e79) !important; border-color: #174582; }
 html:not(.dark) :is(button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #2864b5; outline-offset: 3px; }
+
+/* Soft daylight surfaces and moving electronics in product details */
+html:not(.dark) {
+  --bg-solid: #e5edf6;
+  --bg-gradient: radial-gradient(ellipse at 15% 0%, #f1f5fa 0%, #e5edf6 52%, #d6e2ef 100%);
+  --glass-bg: #eaf1f8;
+  --glass-bg-strong: #f0f5fa;
+  --glass-border: #b9cbe0;
+}
+html:not(.dark) header, html:not(.dark) .preview-mobile-nav { background: #eaf1f8; }
+html:not(.dark) header input { background: #f1f5fa !important; }
+html:not(.dark) #productOverlay { background: #d6e2ef !important; }
+html:not(.dark) #productModal { background: #e8eff7 !important; }
+html:not(.dark) #productModal::before, html:not(.dark) #productModal::after {
+  background-image: url('/electronics-pattern-light.svg');
+}
+html:not(.dark) #productModal::before { opacity: .24; }
+html:not(.dark) #productModal::after { opacity: .09; }
+html:not(.dark) .detail-header { background: #e8eff7f2; }
+html:not(.dark) .detail-header button, html:not(.dark) .detail-panel { background: #f0f5fa; }
+html:not(.dark) #checkoutModal, html:not(.dark) #detailCheckoutSlot #checkoutModal { background: #f0f5fa !important; }
+html:not(.dark) #checkoutModal input:not([type="radio"]), html:not(.dark) #checkoutModal select,
+html:not(.dark) #checkoutModal textarea { background: #e8eff7 !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.dark) #productModal::before, html:not(.dark) #productModal::after { animation: none; }
+}
